@@ -1,0 +1,1157 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Ana Judith — Engenheira Front-End</title>
+<meta name="description" content="Ana Judith — Engenheira Front-End (React, TypeScript, Next.js) que constrói interfaces para bancos digitais e fintechs." />
+<meta name="theme-color" content="#0a0a0b" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@100..900&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+<style>
+:root {
+  --bg: #0a0a0b;
+  --bg-2: #111113;
+  --ink: #f3f1ea;
+  --muted: #8d8b84;
+  --dim: #55544f;
+  --line: #222225;
+  --accent: #b9a6ff;
+  --accent-ink: #140c33;
+  --serif: "Instrument Serif", Georgia, serif;
+  --sans: "Inter Tight", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --mono: "JetBrains Mono", ui-monospace, Consolas, monospace;
+  --pad: clamp(18px, 4.2vw, 64px);
+  --ease: cubic-bezier(.16, 1, .3, 1);
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+body { background: var(--bg); color: var(--ink); font-family: var(--sans); font-size: 16px; line-height: 1.55; overflow-x: hidden; -webkit-font-smoothing: antialiased; }
+body.loading { overflow: hidden; }
+::selection { background: var(--accent); color: var(--accent-ink); }
+a { color: inherit; text-decoration: none; }
+button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; }
+img { display: block; max-width: 100%; }
+em { font-family: var(--serif); font-style: italic; font-weight: 400; color: var(--accent); letter-spacing: -.01em; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; border-radius: 4px; }
+.mono { font-family: var(--mono); font-size: 12px; letter-spacing: .02em; text-transform: uppercase; }
+
+/* loader */
+.loader { position: fixed; inset: 0; z-index: 100; background: var(--bg); display: flex; align-items: flex-end; justify-content: space-between; padding: var(--pad); transition: transform 1s var(--ease); }
+.loader.done { transform: translateY(-100%); }
+.loader .l-name { font-family: var(--serif); font-style: italic; font-size: clamp(28px, 4vw, 48px); }
+.loader .l-count { font-size: clamp(60px, 10vw, 140px); font-weight: 200; line-height: .8; font-variant-numeric: tabular-nums; letter-spacing: -.05em; }
+
+/* nav */
+nav { position: fixed; top: 0; left: 0; right: 0; z-index: 60; display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; padding: 18px max(var(--pad), calc((100vw - 1320px) / 2 + var(--pad))); mix-blend-mode: difference; color: #fff; }
+.logo { font-family: var(--serif); font-size: 26px; line-height: 1; font-style: italic; }
+.links { display: flex; gap: 28px; }
+.links a { position: relative; font-size: 14px; }
+.links a::after { content: ""; position: absolute; left: 0; right: 0; bottom: -3px; height: 1px; background: currentColor; transform: scaleX(0); transform-origin: right; transition: transform .5s var(--ease); }
+.links a:hover::after { transform: scaleX(1); transform-origin: left; }
+.nav-right { display: flex; justify-content: flex-end; align-items: center; gap: 18px; }
+.lang { display: flex; gap: 2px; }
+.lang button { padding: 3px 7px; opacity: .45; transition: opacity .3s; }
+.lang button.on { opacity: 1; text-decoration: underline; text-underline-offset: 4px; }
+@media (max-width: 860px) { .links { display: none; } nav { grid-template-columns: 1fr 1fr; } }
+
+main, footer { position: relative; z-index: 1; }
+section { padding: 0 var(--pad); max-width: 1320px; margin: 0 auto; }
+.eyebrow { display: flex; gap: 14px; align-items: center; color: var(--muted); margin-bottom: 28px; }
+.eyebrow b { color: var(--accent); font-weight: 500; }
+.h-xl { font-size: clamp(30px, 3.8vw, 56px); line-height: 1.08; letter-spacing: -.022em; font-weight: 500; }
+.h-xl em { letter-spacing: -.02em; }
+.lead { color: var(--muted); font-size: clamp(16px, 1.4vw, 19px); max-width: 560px; }
+
+/* line reveal */
+.split .w { display: inline-block; overflow: hidden; vertical-align: top; padding-bottom: .06em; margin-bottom: -.06em; }
+.split .w > span { display: inline-block; transform: translateY(105%); transition: transform 1.1s var(--ease); transition-delay: calc(var(--i) * 45ms); }
+.split.in .w > span { transform: none; }
+.fade { opacity: 0; transform: translateY(30px); transition: opacity 1s var(--ease), transform 1s var(--ease); }
+.fade.in { opacity: 1; transform: none; }
+
+/* ---------------- HERO ---------------- */
+.hero { min-height: 100svh; display: flex; flex-direction: column; justify-content: center; padding-top: 110px; padding-bottom: 40px; position: relative; overflow: hidden; }
+.hero-grid { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, .75fr); gap: 6vw; align-items: center; }
+.hero h1 { font-size: clamp(32px, 3.9vw, 58px); line-height: 1.1; letter-spacing: -.022em; font-weight: 500; max-width: 18ch; }
+.portrait { position: relative; width: clamp(220px, 24vw, 340px); justify-self: center; }
+.portrait .frame { aspect-ratio: 4/5; border-radius: 28px; box-shadow: 0 30px 80px -30px rgba(185,166,255,.35); overflow: hidden; background: var(--bg-2); position: relative; transform: translateZ(0); }
+.portrait img { width: 100%; height: 100%; object-fit: cover; transform: scale(1.04); transition: transform 1.2s var(--ease); }
+.portrait:hover img { transform: scale(1); }
+@keyframes pulse { 50% { transform: scale(.55); } }
+.hero-meta { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin-top: 48px; padding: 20px 0; border-top: 1px solid var(--line); }
+.hero-meta div span { display: block; color: var(--dim); margin-bottom: 6px; }
+.hero-meta div p { font-size: 15px; }
+.hero-name { color: var(--muted); font-size: 17px; margin-bottom: 22px; }
+.hero-name span:first-child { color: var(--ink); font-weight: 500; }
+@media (max-width: 860px) {
+  .hero-grid { grid-template-columns: 1fr; }
+  .portrait { order: -1; width: 46vw; max-width: 230px; }
+  .hero-meta { grid-template-columns: 1fr 1fr; }
+}
+
+/* ---------------- JOURNEY ---------------- */
+.journey { padding-top: 160px; }
+.journey-head { display: grid; grid-template-columns: 1.4fr 1fr; gap: 40px; align-items: end; margin-bottom: 40px; }
+.journey-head .hint { color: var(--muted); display: flex; gap: 16px; flex-wrap: wrap; justify-content: flex-end; }
+.story { display: grid; grid-template-columns: 1.15fr 1fr; gap: 4vw; position: relative; }
+.globe-wrap { position: sticky; top: 0; height: 100svh; display: flex; align-items: center; justify-content: center; }
+.globe-box { position: relative; width: 100%; aspect-ratio: 1; max-height: 86svh; }
+#globe { width: 100%; height: 100%; display: block; cursor: grab; touch-action: pan-y; border-radius: 50%; box-shadow: inset 0 0 0 1px rgba(243,241,234,.08), 0 0 120px -40px rgba(185,166,255,.25); }
+#globe:active { cursor: grabbing; }
+.globe-hud { position: absolute; left: 0; right: 0; bottom: 4%; display: flex; justify-content: center; color: var(--muted); pointer-events: none; }
+.globe-hud b { color: var(--ink); font-weight: 500; }
+.globe-fallback { position: absolute; inset: 0; display: none; place-items: center; color: var(--dim); text-align: center; }
+.chapters { padding: 26vh 0 30vh; }
+.chapter { min-height: 82vh; display: flex; flex-direction: column; justify-content: center; opacity: .18; transition: opacity .7s var(--ease); }
+.chapter.active { opacity: 1; }
+.chapter .yr { font-family: var(--serif); font-style: italic; font-size: clamp(42px, 4.6vw, 70px); line-height: .85; color: var(--accent); letter-spacing: -.02em; }
+.chapter h3 { font-size: clamp(24px, 2.4vw, 36px); letter-spacing: -.04em; font-weight: 500; line-height: 1.02; margin-top: 14px; }
+.chapter .role { color: var(--ink); opacity: .85; margin-top: 8px; font-size: 18px; }
+.chapter .meta { display: flex; gap: 18px; flex-wrap: wrap; color: var(--muted); margin: 14px 0 20px; }
+.chapter ul { list-style: none; display: grid; gap: 12px; max-width: 520px; }
+.chapter li { color: #c9c6bd; padding-left: 26px; position: relative; font-size: 15.5px; }
+.chapter li::before { content: ""; position: absolute; left: 0; top: .72em; width: 14px; height: 1px; background: var(--accent); }
+.chapter .tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 22px; }
+.tag { font-family: var(--mono); font-size: 11.5px; padding: 5px 10px; border: 1px solid var(--line); border-radius: 999px; color: var(--muted); }
+.chapter .intro-p { font-size: clamp(17px, 1.5vw, 21px); line-height: 1.3; letter-spacing: -.02em; max-width: 460px; margin-top: 18px; color: #d9d6cc; }
+.cta-line { display: inline-flex; align-items: center; gap: 12px; margin-top: 26px; font-size: 18px; border-bottom: 1px solid var(--accent); padding-bottom: 4px; width: max-content; }
+.cta-line:hover { color: var(--accent); }
+@media (max-width: 960px) {
+  .journey-head { grid-template-columns: 1fr; }
+  .journey-head .hint { justify-content: flex-start; }
+  .story { grid-template-columns: 1fr; }
+  .globe-wrap { height: 52svh; top: 0; z-index: 2; background: linear-gradient(var(--bg) 82%, transparent); }
+  .globe-box { height: auto; width: min(100%, 50svh); max-height: none; }
+  .story > * { min-width: 0; }
+  .chapters { padding-top: 6vh; }
+  .chapter { min-height: 70vh; }
+}
+
+/* ---------------- WORK ---------------- */
+.work { padding-top: 160px; }
+.work-head { display: grid; grid-template-columns: 1.4fr 1fr; gap: 40px; align-items: end; margin-bottom: 50px; }
+.nda { display: inline-flex; gap: 10px; align-items: center; color: var(--muted); margin-top: 18px; }
+.nda i { width: 8px; height: 8px; border-radius: 50%; background: var(--accent); }
+.bento { display: grid; grid-template-columns: repeat(6, 1fr); gap: 14px; }
+.case { position: relative; grid-column: span 2; min-height: 260px; border-radius: 20px; background: var(--bg-2); border: 1px solid var(--line); padding: 28px; display: flex; flex-direction: column; text-align: left; overflow: hidden; isolation: isolate; transition: transform .6s var(--ease), border-color .4s, opacity 1s var(--ease); }
+.case:nth-child(1), .case:nth-child(2) { grid-column: span 3; }
+.case::before { content: ""; position: absolute; inset: 0; z-index: -1; background: radial-gradient(420px circle at var(--x, 50%) var(--y, 50%), rgba(185,166,255,.14), transparent 45%); opacity: 0; transition: opacity .4s; }
+.case:hover::before { opacity: 1; }
+.case:hover { border-color: #3a3a3e; transform: translateY(-4px); }
+.case .c-top { display: flex; justify-content: space-between; color: var(--dim); }
+.case .c-num { color: var(--accent); }
+.case h3 { font-size: clamp(21px, 1.8vw, 28px); line-height: 1.02; letter-spacing: -.04em; font-weight: 500; margin-top: auto; padding-right: 50px; }
+.case .c-metric { font-family: var(--serif); font-style: italic; font-size: 19px; color: var(--accent); margin-top: 10px; line-height: 1.15; }
+.case p { color: var(--muted); margin-top: 10px; font-size: 15px; max-width: 420px; padding-right: 50px; }
+.case .c-open { position: absolute; right: 24px; bottom: 24px; width: 46px; height: 46px; border-radius: 50%; border: 1px solid var(--line); display: grid; place-items: center; transition: background .4s, color .4s, transform .6s var(--ease), border-color .4s; }
+.case:hover .c-open { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); transform: rotate(45deg); }
+@media (max-width: 960px) { .work-head { grid-template-columns: 1fr; } .bento { grid-template-columns: 1fr; } .case, .case:nth-child(1), .case:nth-child(2) { grid-column: auto; min-height: 280px; } }
+
+dialog.case-modal { margin: auto; width: min(760px, calc(100vw - 32px)); max-height: calc(100svh - 40px); border: 1px solid var(--line); border-radius: 22px; background: #0f0f11; color: var(--ink); padding: clamp(24px, 4vw, 44px); }
+dialog.case-modal::backdrop { background: rgba(5,5,6,.72); backdrop-filter: blur(6px); }
+dialog.case-modal[open] { animation: pop .6s var(--ease); }
+@keyframes pop { from { opacity: 0; transform: translateY(30px) scale(.97); } }
+.case-modal .m-close { position: absolute; top: 18px; right: 18px; width: 42px; height: 42px; border-radius: 50%; border: 1px solid var(--line); font-size: 18px; }
+.case-modal .m-close:hover { background: var(--accent); color: var(--accent-ink); }
+.case-modal h3 { font-size: clamp(26px, 3vw, 38px); letter-spacing: -.04em; line-height: 1; font-weight: 500; margin: 10px 0 8px; max-width: 90%; }
+.case-modal .m-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; margin: 30px 0 24px; padding-top: 24px; border-top: 1px solid var(--line); }
+.case-modal .m-grid h4 { color: var(--accent); margin-bottom: 8px; font-weight: 500; }
+.case-modal .m-grid p { color: #c9c6bd; }
+@media (max-width: 640px) { .case-modal .m-grid { grid-template-columns: 1fr; } }
+
+/* ---------------- HOW ---------------- */
+.how { padding-top: 160px; }
+.how-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 5vw; margin-top: 50px; }
+.principles { border-top: 1px solid var(--line); }
+.pr { border-bottom: 1px solid var(--line); }
+.pr button { width: 100%; display: grid; grid-template-columns: 48px 1fr 30px; gap: 12px; align-items: center; padding: 22px 0; text-align: left; }
+.pr .n { color: var(--dim); }
+.pr h3 { font-size: clamp(18px, 1.5vw, 22px); letter-spacing: -.03em; font-weight: 500; line-height: 1.15; transition: color .3s, transform .6s var(--ease); }
+.pr button:hover h3 { transform: translateX(8px); }
+.pr .plus { width: 30px; height: 30px; position: relative; }
+.pr .plus::before, .pr .plus::after { content: ""; position: absolute; left: 7px; right: 7px; top: 14px; height: 1.5px; background: var(--ink); transition: transform .5s var(--ease); }
+.pr .plus::after { transform: rotate(90deg); }
+.pr.open .plus::after { transform: rotate(0); }
+.pr.open h3 { color: var(--accent); }
+.pr .body { display: grid; grid-template-rows: 0fr; transition: grid-template-rows .6s var(--ease); }
+.pr.open .body { grid-template-rows: 1fr; }
+.pr .body > div { overflow: hidden; }
+.pr .body p { color: var(--muted); padding: 0 40px 24px 60px; }
+.dial-card { background: var(--bg-2); border: 1px solid var(--line); border-radius: 22px; padding: 28px; display: flex; flex-direction: column; }
+.dial-card .d-head { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; flex-wrap: wrap; }
+.dial-card h3 { font-size: 26px; letter-spacing: -.03em; font-weight: 500; }
+.dial-card .d-head span { color: var(--dim); }
+.dial-wrap { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 24px; align-items: center; margin-top: 18px; }
+#dial { width: 100%; touch-action: none; cursor: pointer; user-select: none; }
+#dial .slot { fill: none; stroke: #2a2a2e; stroke-width: 22; stroke-linecap: butt; transition: stroke .35s; cursor: pointer; }
+#dial .slot:hover { stroke: #44443f; }
+#dial .slot.on { stroke: var(--accent); }
+#dial .tick { stroke: #333; }
+#dial .tick.major { stroke: #666; }
+#dial .lbl { font: 500 10px var(--mono); fill: var(--dim); text-anchor: middle; dominant-baseline: middle; }
+#dial .hand { stroke: var(--ink); stroke-width: 1.5; }
+#dial .knob { fill: var(--ink); stroke: var(--bg); stroke-width: 3; cursor: grab; }
+#dial .c-time { font: 400 34px var(--serif); font-style: italic; fill: var(--accent); text-anchor: middle; }
+#dial .c-sub { font: 500 10px var(--mono); fill: var(--muted); text-anchor: middle; text-transform: uppercase; letter-spacing: .1em; }
+.moment h4 { font-size: 22px; letter-spacing: -.03em; font-weight: 500; line-height: 1.15; }
+.moment p { color: var(--muted); font-size: 15px; margin-top: 8px; }
+.moment .tags { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 14px; }
+.rituals { margin-top: 26px; padding-top: 18px; border-top: 1px solid var(--line); }
+.rituals > span { color: var(--dim); display: block; margin-bottom: 10px; }
+.rituals div { display: flex; flex-wrap: wrap; gap: 6px; }
+.rituals b { font: 500 12px var(--mono); padding: 6px 11px; border-radius: 999px; border: 1px solid var(--line); color: var(--muted); transition: all .35s; }
+.rituals b.lit { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+@media (max-width: 1100px) { .how-grid { grid-template-columns: 1fr; } }
+@media (max-width: 560px) { .dial-wrap { grid-template-columns: 1fr; } }
+
+/* ---------------- EDU ---------------- */
+.edu { padding-top: 160px; }
+.edu-list { margin-top: 40px; border-top: 1px solid var(--line); }
+.edu-row { display: grid; grid-template-columns: 1fr 2fr 1fr; gap: 24px; padding: 34px 0; border-bottom: 1px solid var(--line); align-items: baseline; }
+.edu-row .lv { color: var(--muted); }
+.edu-row h3 { font-size: clamp(21px, 2.3vw, 34px); letter-spacing: -.045em; line-height: 1; font-weight: 500; }
+.edu-row .st { text-align: right; color: var(--muted); }
+.edu-row .st.live { color: var(--accent); display: flex; align-items: center; justify-content: flex-end; gap: 8px; }
+.edu-row .st.live i { width: 8px; height: 8px; border-radius: 50%; background: var(--accent); animation: pulse 1.6s infinite; }
+.edu-row .bar { grid-column: 2 / 4; height: 2px; background: var(--line); position: relative; margin-top: 14px; overflow: hidden; }
+.edu-row .bar b { position: absolute; inset: 0; background: var(--accent); transform: scaleX(0); transform-origin: left; transition: transform 2s var(--ease) .3s; }
+.edu-row.in .bar b { transform: scaleX(.93); }
+@media (max-width: 760px) { .edu-row { grid-template-columns: 1fr; gap: 8px; } .edu-row .st { text-align: left; } .edu-row .st.live { justify-content: flex-start; } .edu-row .bar { grid-column: auto; } }
+
+/* ---------------- LAB ---------------- */
+.lab { padding-top: 160px; }
+.lab-head { display: flex; justify-content: space-between; align-items: end; gap: 30px; flex-wrap: wrap; }
+.repos { margin-top: 40px; border-top: 1px solid var(--line); }
+.repo { display: grid; grid-template-columns: 60px 1.1fr 2fr 140px 90px 40px; gap: 20px; align-items: center; padding: 24px 0; border-bottom: 1px solid var(--line); position: relative; isolation: isolate; transition: padding .6s var(--ease), color .3s; }
+.repo::before { content: ""; position: absolute; inset: 0; background: var(--accent); transform: scaleY(0); transform-origin: bottom; transition: transform .6s var(--ease); z-index: -1; }
+.repo:hover { padding-left: 20px; padding-right: 20px; color: var(--accent-ink); }
+.repo:hover::before { transform: scaleY(1); }
+.repo:hover .r-desc, .repo:hover .r-n, .repo:hover .r-lang, .repo:hover .r-yr { color: var(--accent-ink); }
+.repo .r-n { color: var(--dim); }
+.repo h3 { font-size: 19px; letter-spacing: -.03em; font-weight: 500; }
+.repo .r-desc { color: var(--muted); font-size: 14.5px; }
+.repo .r-lang, .repo .r-yr { color: var(--muted); }
+.repo .r-arrow { font-size: 20px; transition: transform .5s var(--ease); }
+.repo:hover .r-arrow { transform: rotate(-45deg); }
+.repo.skel { height: 74px; }
+@media (max-width: 860px) { .repo { grid-template-columns: 1fr auto; gap: 6px 14px; } .repo .r-n, .repo .r-yr { display: none; } .repo .r-desc { grid-column: 1 / -1; grid-row: 2; } .repo .r-lang { grid-row: 3; } .repo .r-arrow { grid-row: 1; grid-column: 2; } }
+
+/* ---------------- CONTACT ---------------- */
+.contact { padding-top: 180px; padding-bottom: 60px; }
+.contact .big { font-size: clamp(40px, 6.5vw, 100px); line-height: .98; letter-spacing: -.045em; font-weight: 500; }
+.contact-row { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 50px; align-items: center; }
+.pill { display: inline-flex; align-items: center; gap: 10px; padding: 18px 28px; border-radius: 999px; border: 1px solid var(--line); font-size: 17px; transition: background .4s, color .4s, border-color .4s; will-change: transform; }
+.pill:hover { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+.pill.primary { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
+.pill.primary:hover { background: var(--ink); border-color: var(--ink); }
+.toast { position: fixed; left: 50%; bottom: 30px; transform: translate(-50%, 220%); opacity: 0; background: var(--accent); color: var(--accent-ink); padding: 12px 20px; border-radius: 999px; font: 500 13px var(--mono); z-index: 99; transition: transform .6s var(--ease); }
+.toast.show { transform: translate(-50%, 0); opacity: 1; }
+footer { padding: 30px max(var(--pad), calc((100vw - 1320px) / 2 + var(--pad))) 36px; border-top: 1px solid var(--line); margin-top: 100px; display: flex; justify-content: space-between; gap: 20px; flex-wrap: wrap; color: var(--dim); }
+
+
+/* ---------------- CAT ---------------- */
+.cat { position: fixed; left: 0; bottom: 10px; z-index: 70; width: 62px; height: 43px; cursor: pointer; will-change: transform; }
+.cat svg { width: 100%; height: 100%; overflow: visible; }
+.cat .flip { transform-origin: 43px 30px; transition: transform .35s var(--ease); }
+.cat.left .flip { transform: scaleX(-1); }
+.cat .c-body { fill: #6e6c66; }
+.cat .c-eye { fill: var(--bg); }
+.cat .c-eye-glow { fill: var(--accent); }
+.cat .leg { fill: #6e6c66; transform-box: fill-box; transform-origin: 50% 0; }
+.cat.walking .leg.a { animation: legA .42s ease-in-out infinite; }
+.cat.walking .leg.b { animation: legB .42s ease-in-out infinite; }
+.cat.walking .c-whole { animation: bob .21s ease-in-out infinite alternate; }
+@keyframes legA { 0%,100% { transform: rotate(24deg); } 50% { transform: rotate(-24deg); } }
+@keyframes legB { 0%,100% { transform: rotate(-24deg); } 50% { transform: rotate(24deg); } }
+@keyframes bob { to { transform: translateY(-1.6px); } }
+.cat .tail { fill: none; stroke: #6e6c66; stroke-width: 5; stroke-linecap: round; transform-origin: 12px 28px; animation: tail 2.6s ease-in-out infinite; }
+.cat.walking .tail { animation-duration: .9s; }
+@keyframes tail { 0%,100% { transform: rotate(-6deg); } 50% { transform: rotate(12deg); } }
+.cat .lid { fill: #6e6c66; transform-box: fill-box; transform-origin: 50% 0; transform: scaleY(0); animation: blink 4.5s infinite; }
+@keyframes blink { 0%, 93%, 100% { transform: scaleY(0); } 96% { transform: scaleY(1); } }
+.cat.sitting .c-whole { transform: translateY(5px); transition: transform .4s var(--ease); }
+.cat.sitting .leg.back { transform: rotate(-70deg) scaleY(.7); transition: transform .4s var(--ease); }
+.cat .bubble { position: absolute; bottom: 48px; left: 50%; transform: translate(-50%, 8px) scale(.8); opacity: 0; background: var(--accent); color: var(--accent-ink); font: 500 12px var(--mono); padding: 7px 11px; border-radius: 12px; white-space: nowrap; pointer-events: none; transition: all .4s var(--ease); }
+.cat .bubble::after { content: ""; position: absolute; left: 50%; bottom: -5px; width: 10px; height: 10px; background: var(--accent); transform: translateX(-50%) rotate(45deg); }
+.cat.talk .bubble { opacity: 1; transform: translate(-50%, 0) scale(1); }
+@media (max-width: 640px) { .cat { width: 64px; height: 45px; } .cat .bubble { bottom: 50px; } }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition-duration: .01ms !important; transition-delay: 0s !important; }
+  .split .w > span, .fade { transform: none; opacity: 1; }
+  html { scroll-behavior: auto; }
+}
+</style>
+</head>
+<body class="loading">
+
+<div class="loader" id="loader" aria-hidden="true">
+  <div class="l-name">Ana Judith</div>
+  <div class="l-count" id="lcount">0</div>
+</div>
+<div class="toast" id="toast" role="status"></div>
+<button class="cat sitting" id="cat" aria-label="Gato" data-hover>
+  <span class="bubble" id="catBubble"></span>
+  <svg viewBox="0 0 86 60" aria-hidden="true">
+    <g class="flip"><g class="c-whole">
+      <path class="tail" d="M14 30 C 2 24, 2 10, 10 6" />
+      <rect class="leg b back" x="18" y="36" width="6" height="18" rx="3" />
+      <rect class="leg a back" x="25" y="36" width="6" height="18" rx="3" />
+      <rect class="leg a" x="50" y="36" width="6" height="18" rx="3" />
+      <rect class="leg b" x="57" y="36" width="6" height="18" rx="3" />
+      <ellipse class="c-body" cx="40" cy="34" rx="27" ry="12" />
+      <g>
+        <path class="c-body" d="M60 14 L62 2 L69 11 L75 11 L82 2 L84 14 Z" />
+        <circle class="c-body" cx="72" cy="22" r="13" />
+        <ellipse class="c-eye" cx="76" cy="20" rx="2.6" ry="3.4" />
+        <ellipse class="c-eye-glow" cx="76.6" cy="19.2" rx="1" ry="1.4" />
+        <rect class="lid" x="72.8" y="16.4" width="6.4" height="7" rx="2" />
+        <path d="M84 25 l6 -1 M84 27 l6 1" stroke="#55544f" stroke-width="1" />
+      </g>
+    </g></g>
+  </svg>
+</button>
+
+
+<nav>
+  <a href="#top" class="logo" data-hover>aj.</a>
+  <div class="links">
+    <a href="#journey" data-i18n="nav.journey" data-hover></a>
+    <a href="#work" data-i18n="nav.work" data-hover></a>
+    <a href="#how" data-i18n="nav.how" data-hover></a>
+    <a href="#lab" data-i18n="nav.lab" data-hover></a>
+    <a href="#contact" data-i18n="nav.contact" data-hover></a>
+  </div>
+  <div class="nav-right">
+    <div class="lang mono" role="group" aria-label="Idioma / Language">
+      <button data-lang="pt" data-hover>PT</button><button data-lang="en" data-hover>EN</button>
+    </div>
+  </div>
+</nav>
+
+<main id="top">
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-grid">
+      <div>
+        <p class="hero-name fade"><span>Ana Judith</span> — <span data-i18n="hero.role"></span></p>
+        <h1 class="split" data-i18n="hero.title"></h1>
+      </div>
+      <div class="portrait fade" data-hover>
+        <div class="frame">
+          <img id="photo" src="https://avatars.githubusercontent.com/u/72258348?v=4&s=600" alt="Ana Judith" />
+        </div>
+</div>
+      </div>
+    </div>
+    <div class="hero-meta fade">
+      <div><span class="mono" data-i18n="meta.now.k"></span><p data-i18n="meta.now.v"></p></div>
+      <div><span class="mono" data-i18n="meta.base.k"></span><p data-i18n="meta.base.v"></p></div>
+      <div><span class="mono" data-i18n="meta.exp.k"></span><p data-i18n="meta.exp.v"></p></div>
+    </div>
+  </section>
+
+  <!-- JOURNEY -->
+  <section class="journey" id="journey">
+    <div class="journey-head">
+      <div>
+        <div class="eyebrow mono"><b>01</b><span data-i18n="journey.eyebrow"></span></div>
+        <h2 class="h-xl split" data-i18n="journey.title"></h2>
+      </div>
+      <div class="hint mono fade"><span data-i18n="journey.hint1"></span><span data-i18n="journey.hint2"></span></div>
+    </div>
+    <div class="story">
+      <div class="globe-wrap">
+        <div class="globe-box">
+          <canvas id="globe" aria-label="Globo interativo"></canvas>
+          <div class="globe-fallback mono" id="globeFallback"></div>
+          <div class="globe-hud mono"><span id="hudCity">—</span></div>
+        </div>
+      </div>
+      <div class="chapters" id="chapters"></div>
+    </div>
+  </section>
+
+  <!-- WORK -->
+  <section class="work" id="work">
+    <div class="work-head">
+      <div>
+        <div class="eyebrow mono"><b>02</b><span data-i18n="work.eyebrow"></span></div>
+        <h2 class="h-xl split" data-i18n="work.title"></h2>
+      </div>
+      <div class="fade">
+        <p class="lead" data-i18n="work.lead"></p>
+        <div class="nda mono"><i></i><span data-i18n="work.nda"></span></div>
+      </div>
+    </div>
+    <div class="bento" id="bento"></div>
+  </section>
+  <dialog class="case-modal" id="modal">
+    <button class="m-close" id="mClose" aria-label="Fechar" data-hover>✕</button>
+    <div id="mBody"></div>
+  </dialog>
+
+  <!-- HOW -->
+  <section class="how" id="how">
+    <div class="eyebrow mono"><b>03</b><span data-i18n="how.eyebrow"></span></div>
+    <h2 class="h-xl split" data-i18n="how.title"></h2>
+    <p class="lead fade" style="margin-top:22px" data-i18n="how.lead"></p>
+    <div class="how-grid">
+      <div class="principles fade" id="principles"></div>
+      <div class="dial-card fade">
+        <div class="d-head"><h3 data-i18n="how.dayTitle"></h3><span class="mono" data-i18n="how.dayHint"></span></div>
+        <div class="dial-wrap">
+          <svg id="dial" viewBox="0 0 400 400" role="group" aria-label="Um dia típico"></svg>
+          <div class="moment" id="moment"></div>
+        </div>
+        <div class="rituals"><span class="mono" data-i18n="how.rituals"></span><div id="rituals"></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- EDU -->
+  <section class="edu" id="edu">
+    <div class="eyebrow mono"><b>04</b><span data-i18n="edu.eyebrow"></span></div>
+    <h2 class="h-xl split" data-i18n="edu.title"></h2>
+    <div class="edu-list">
+      <div class="edu-row fade">
+        <span class="mono lv" data-i18n="edu.postLvl"></span>
+        <h3 data-i18n="edu.postName"></h3>
+        <span class="mono st live"><i></i><span data-i18n="edu.postSt"></span></span>
+        <div class="bar"><b></b></div>
+      </div>
+      <div class="edu-row fade">
+        <span class="mono lv" data-i18n="edu.bscLvl"></span>
+        <h3 data-i18n="edu.bscName"></h3>
+        <span class="mono st" data-i18n="edu.bscSt"></span>
+      </div>
+    </div>
+  </section>
+
+  <!-- LAB -->
+  <section class="lab" id="lab">
+    <div class="eyebrow mono"><b>05</b><span data-i18n="lab.eyebrow"></span></div>
+    <div class="lab-head">
+      <h2 class="h-xl split" data-i18n="lab.title"></h2>
+      <p class="lead fade" data-i18n="lab.lead"></p>
+    </div>
+    <div class="repos" id="repos"><div class="repo skel"></div><div class="repo skel"></div><div class="repo skel"></div></div>
+  </section>
+
+  <!-- CONTACT -->
+  <section class="contact" id="contact">
+    <div class="eyebrow mono"><b>06</b><span data-i18n="nav.contact"></span></div>
+    <h2 class="big split" data-i18n="contact.title"></h2>
+    <div class="contact-row fade">
+      <button class="pill primary magnetic" id="copyMail" data-hover>ana-judth@hotmail.com <span aria-hidden="true">⧉</span></button>
+      <a class="pill magnetic" href="https://www.linkedin.com/in/ana-judith-7955031ab/" target="_blank" rel="noopener" data-hover>LinkedIn ↗</a>
+      <a class="pill magnetic" href="https://github.com/anajudith" target="_blank" rel="noopener" data-hover>GitHub ↗</a>
+      <a class="pill magnetic" data-cv href="assets/Ana_Judith_Curriculo_Frontend_PT.pdf" target="_blank" rel="noopener" data-hover><span data-i18n="cta.cv"></span> ↓</a>
+    </div>
+  </section>
+</main>
+
+<footer class="mono">
+  <span data-i18n="footer"></span>
+  <span>© <span id="yr"></span> Ana Judith Alves Pereira</span>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/d3-array@3"></script>
+<script src="https://cdn.jsdelivr.net/npm/d3-geo@3"></script>
+<script src="https://cdn.jsdelivr.net/npm/topojson-client@3"></script>
+<script>
+/* =====================================================================
+   CONTENT
+   ===================================================================== */
+const START = new Date(2021, 2, 1);
+const YEARS = Math.floor((Date.now() - START) / (365.25 * 864e5));
+const MONTHS = { pt: ["jan","fev","mar","abr","mai","jun","jul","ago","set","out","nov","dez"], en: ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"] };
+
+const T = {
+  pt: {
+    "nav.journey": "Trajetória", "nav.work": "Trabalho", "nav.how": "Como trabalho", "nav.lab": "Lab", "nav.contact": "Contato",
+    "hero.title": "Engenheira front-end que transforma sistemas <em>complexos</em> em interfaces <em>claras.</em>",
+    "hero.role": "Engenheira Front-End", "meta.now.k": "Agora", "meta.now.v": "Disponível para novas oportunidades",
+    "meta.base.k": "Base", "meta.base.v": "Belo Horizonte, Brasil",
+    "meta.focus.k": "Foco",
+    "meta.exp.k": "Experiência", "meta.exp.v": `${YEARS}+ anos em bancos & fintechs`,
+    "journey.eyebrow": "Trajetória", "journey.title": "Cinco empresas, <em>um</em> fio condutor: o mercado <em>financeiro.</em>",
+    "journey.hint1": "↓ role para viajar", "journey.hint2": "✦ arraste o globo",
+    "work.eyebrow": "Trabalho selecionado", "work.title": "O que eu <em>construí</em>",
+    "work.lead": "Quase tudo o que fiz vive em repositórios privados de bancos e fintechs. Então, no lugar do código, conto o contexto: o problema, o que eu fiz e o resultado.",
+    "work.nda": "projetos sob confidencialidade", "work.open": "abrir case", "work.challenge": "O desafio", "work.solution": "O que eu fiz",
+    "how.eyebrow": "Como eu trabalho", "how.title": "Autonomia <em>sem</em> isolamento.",
+    "how.lead": "Na maioria dos times fui a única pessoa de front-end. Isso me ensinou a organizar o meu trabalho, puxar conversas cedo e deixar tudo documentado para quem vem depois.",
+    "how.dayTitle": "Um dia típico", "how.dayHint": "arraste o ponteiro ↻", "how.rituals": "Rituais que eu vivo",
+    "edu.eyebrow": "Formação", "edu.title": "Teoria que <em>vira</em> prática",
+    "edu.postLvl": "Pós-graduação · PUC Minas", "edu.postName": "Arquitetura de Software Distribuído", "edu.postSt": "em finalização",
+    "edu.bscLvl": "Bacharelado · PUC Minas", "edu.bscName": "Sistemas de Informação", "edu.bscSt": "concluído · 2023",
+    "lab.eyebrow": "Lab · GitHub", "lab.title": "Projetos <em>pessoais</em>",
+    "lab.lead": "Onde eu experimento ideias, stacks novas e projetos paralelos. Atualizado automaticamente do meu GitHub.",
+    "lab.nodesc": "Sem descrição",
+    "contact.title": "Vamos <em>conversar?</em>",
+    "cta.cv": "Baixar currículo", "copied": "e-mail copiado ✓", "cat": ["miau! 🐾", "psiu… ela tá disponível 😉", "role mais, tem globo! 🌎", "prrrr 💚"],
+    "footer": "Design e código por Ana Judith · HTML, CSS, JS e d3-geo, sem frameworks",
+    "present": "hoje",
+    intro: { yr: "2021 → 2026", h: "Do estágio à referência técnica", p: "Cinco anos construindo produtos para bancos digitais e fintechs. Role para acompanhar a rota." },
+    outro: { yr: "próximo", h: "O próximo capítulo", p: "Estou disponível para novos desafios em front-end. Que tal escrevermos o próximo juntos?", cta: "Vamos conversar →" },
+    principles: [
+      ["Entendo o problema antes do código", "Nos refinamentos, levo perguntas para produto e backend antes de estimar. Uma tarefa bem entendida economiza dias de retrabalho."],
+      ["Arquitetura e padrões desde o início", "Defino estrutura, convenções e componentes reutilizáveis logo no começo e documento as decisões, para que o próximo dev não dependa de mim."],
+      ["Qualidade faz parte da entrega", "Teste unitário, E2E e code review fazem parte do “pronto”. Depois do deploy, acompanho a aplicação em produção com Dynatrace, Datadog e Argo."],
+      ["Ponte entre times", "Trabalho próxima de backend, IA, produto e negócio. Alinho contratos de API cedo e traduzo o técnico para quem decide."],
+      ["IA como copiloto", "Uso Claude e Codex no dia a dia para revisar código, explorar soluções e escrever testes, sempre com o meu olhar crítico no final."]
+    ],
+    rituals: ["Daily", "Planning", "Refinamento", "Code review", "Review / Demo", "Retrospectiva"],
+    day: [
+      [9, 9.5, "Daily e prioridades", "Alinho com o time o que entra no dia, destravo o que estiver bloqueado e organizo minhas tarefas por impacto.", ["Daily"], ["board do time"]],
+      [9.5, 12, "Foco profundo", "O bloco mais protegido do dia: features, arquitetura e as partes mais complexas, sem reuniões.", [], ["React", "TypeScript", "Next.js"]],
+      [13.5, 15, "Code review e pareamento", "Reviso PRs com cuidado, deixo comentários que ensinam e pareio quando alguém está travado.", ["Code review"], ["Git", "boas práticas"]],
+      [15, 16.5, "Produto e backend", "Refinamentos, planning e conversas sobre contratos de API e regras de negócio, antes de começar a codar.", ["Refinamento", "Planning"], ["Swagger", "Postman"]],
+      [16.5, 18, "Produção e documentação", "Olho os dashboards de saúde, investigo alertas e atualizo a documentação. No fim da sprint, demo e retro.", ["Review / Demo", "Retrospectiva"], ["Dynatrace", "Datadog"]],
+      [19, 21, "Estudo", "Aulas da pós em Arquitetura de Software Distribuído e testes de stacks novas em projetos pessoais.", [], ["PUC Minas", "side projects"]]
+    ]
+  },
+  en: {
+    "nav.journey": "Journey", "nav.work": "Work", "nav.how": "How I work", "nav.lab": "Lab", "nav.contact": "Contact",
+    "hero.title": "Front-end engineer turning <em>complex</em> systems into <em>clear</em> <em>interfaces.</em>",
+    "hero.role": "Front-End Engineer", "meta.now.k": "Now", "meta.now.v": "Open to new opportunities",
+    "meta.base.k": "Based in", "meta.base.v": "Belo Horizonte, Brazil",
+    "meta.focus.k": "Focus",
+    "meta.exp.k": "Experience", "meta.exp.v": `${YEARS}+ years in banking & fintech`,
+    "journey.eyebrow": "Journey", "journey.title": "Five companies, <em>one</em> common thread: <em>finance.</em>",
+    "journey.hint1": "↓ scroll to travel", "journey.hint2": "✦ drag the globe",
+    "work.eyebrow": "Selected work", "work.title": "What I've <em>built</em>",
+    "work.lead": "Almost everything I've built lives in private repositories at banks and fintechs. So instead of code, here's the context: the problem, what I did and the outcome.",
+    "work.nda": "confidential projects", "work.open": "open case", "work.challenge": "The challenge", "work.solution": "What I did",
+    "how.eyebrow": "How I work", "how.title": "Autonomy <em>without</em> isolation.",
+    "how.lead": "On most teams I was the only front-end person. That taught me to organize my own work, start conversations early and document everything for whoever comes next.",
+    "how.dayTitle": "A typical day", "how.dayHint": "drag the hand ↻", "how.rituals": "Rituals I take part in",
+    "edu.eyebrow": "Education", "edu.title": "Theory <em>turned</em> into practice",
+    "edu.postLvl": "Postgraduate · PUC Minas", "edu.postName": "Distributed Software Architecture", "edu.postSt": "finishing up",
+    "edu.bscLvl": "Bachelor's · PUC Minas", "edu.bscName": "Information Systems", "edu.bscSt": "completed · 2023",
+    "lab.eyebrow": "Lab · GitHub", "lab.title": "Side <em>projects</em>",
+    "lab.lead": "Where I try out ideas, new stacks and side projects. Pulled automatically from my GitHub.",
+    "lab.nodesc": "No description",
+    "contact.title": "Let's <em>talk?</em>",
+    "cta.cv": "Download résumé", "copied": "email copied ✓", "cat": ["meow! 🐾", "psst… she's available 😉", "keep scrolling, there's a globe! 🌎", "purrr 💚"],
+    "footer": "Designed & coded by Ana Judith · HTML, CSS, JS and d3-geo, no frameworks",
+    "present": "now",
+    intro: { yr: "2021 → 2026", h: "From intern to tech reference", p: "Five years building products for digital banks and fintechs. Scroll to follow the route." },
+    outro: { yr: "next", h: "The next chapter", p: "I'm open to new front-end challenges. Shall we write the next one together?", cta: "Let's talk →" },
+    principles: [
+      ["Understand the problem before the code", "In refinements I bring questions to product and backend before estimating. A well-understood task saves days of rework."],
+      ["Architecture and standards from day one", "I set up structure, conventions and reusable components early and document decisions, so the next dev doesn't depend on me."],
+      ["Quality is part of delivery", "Unit tests, E2E and code review are part of “done”. After deploying, I watch the app in production with Dynatrace, Datadog and Argo."],
+      ["A bridge between teams", "I work closely with backend, AI, product and business. I agree on API contracts early and translate the technical side for decision-makers."],
+      ["AI as a copilot", "I use Claude and Codex daily to review code, explore solutions and write tests, always with my own critical eye at the end."]
+    ],
+    rituals: ["Daily", "Planning", "Refinement", "Code review", "Review / Demo", "Retrospective"],
+    day: [
+      [9, 9.5, "Daily and priorities", "I align with the team on what goes into the day, unblock whatever is stuck and order my tasks by impact.", ["Daily"], ["team board"]],
+      [9.5, 12, "Deep focus", "The most protected block of the day: features, architecture and the hardest parts, with no meetings.", [], ["React", "TypeScript", "Next.js"]],
+      [13.5, 15, "Code review and pairing", "I review PRs carefully, leave comments that teach and pair when someone is stuck.", ["Code review"], ["Git", "best practices"]],
+      [15, 16.5, "Product and backend", "Refinements, planning and conversations about API contracts and business rules, before I start coding.", ["Refinement", "Planning"], ["Swagger", "Postman"]],
+      [16.5, 18, "Production and docs", "I check health dashboards, investigate alerts and update documentation. At the end of the sprint, demo and retro.", ["Review / Demo", "Retrospective"], ["Dynatrace", "Datadog"]],
+      [19, 21, "Study", "Classes for my postgraduate program in Distributed Software Architecture and trying new stacks in side projects.", [], ["PUC Minas", "side projects"]]
+    ]
+  }
+};
+
+const CITIES = {
+  udi: { name: "Uberlândia, MG", lon: -48.28, lat: -18.92 },
+  bh:  { name: "Belo Horizonte, MG", lon: -43.94, lat: -19.92 },
+  sp:  { name: "São Paulo, SP", lon: -46.63, lat: -23.55 }
+};
+
+// chronological
+const COMPANIES = [
+  { id: "zup", name: "Zup Innovation", city: "udi", from: [2021, 3], to: [2021, 12],
+    pt: { role: "Estagiária Front-End", tag: "StackSpot", bullets: [
+      "Estágio no StackSpot, plataforma enterprise da Zup cocriada com o Itaú Unibanco para padronizar arquitetura e componentes.",
+      "Ferramentas internas em React e arquitetura baseada em componentes.",
+      "Primeiros testes unitários com Jest."] },
+    en: { role: "Front-End Intern", tag: "StackSpot", bullets: [
+      "Internship on StackSpot, Zup's enterprise platform co-created with Itaú Unibanco to standardize architecture and components.",
+      "Internal tools in React and component-based architecture.",
+      "First unit tests with Jest."] },
+    stack: ["React", "JavaScript", "Jest"] },
+  { id: "dti", name: "dti digital", city: "bh", from: [2021, 11], to: [2022, 11],
+    pt: { role: "Desenvolvedora Front-End", tag: "cliente: Banco FIDIS", bullets: [
+      "Plataforma de serviços financeiros do Banco FIDIS, banco da Stellantis.",
+      "Aplicações escaláveis com React, Atomic Design e Styled-Components.",
+      "Componentes reutilizáveis, code reviews e automação de testes com Cypress."] },
+    en: { role: "Front-End Developer", tag: "client: Banco FIDIS", bullets: [
+      "Financial services platform for Banco FIDIS, Stellantis' bank.",
+      "Scalable applications with React, Atomic Design and Styled-Components.",
+      "Reusable components, code reviews and test automation with Cypress."] },
+    stack: ["React", "Atomic Design", "Styled-Components", "Cypress"] },
+  { id: "qesh", name: "QESH", city: "bh", from: [2023, 3], to: [2024, 2],
+    pt: { role: "Engenheira Front-End", tag: "fintech", bullets: [
+      "Plataforma bancária digital white-label usada por vários clientes financeiros.",
+      "Fluxos de onboarding e operacionais para B2C e B2B.",
+      "Participei da criação de um framework interno de componentes, com React, TypeScript e Tailwind."] },
+    en: { role: "Front-End Engineer", tag: "fintech", bullets: [
+      "White-label digital banking platform used by multiple financial clients.",
+      "Onboarding and operational flows for B2C and B2B.",
+      "Helped build an internal component framework with React, TypeScript and Tailwind."] },
+    stack: ["React", "TypeScript", "Tailwind", "Cypress"] },
+  { id: "localiza", name: "Localiza&Co", city: "bh", from: [2024, 1], to: [2025, 2],
+    pt: { role: "Engenheira Front-End · Unidade Financeira", tag: "referência técnica", bullets: [
+      "Única engenheira front-end da unidade e principal referência técnica de front-end.",
+      "Defini a arquitetura e estruturei projetos do zero com React, TypeScript e Webpack.",
+      "Aplicação integrada a um motor que avalia toda a base de ativos da empresa.",
+      "Padrões, documentação de onboarding e apoio técnico a outros times React."] },
+    en: { role: "Front-End Engineer · Financial Unit", tag: "tech reference", bullets: [
+      "The unit's sole front-end engineer and main front-end technical reference.",
+      "Defined the architecture and set up projects from scratch with React, TypeScript and Webpack.",
+      "Application integrated with an engine that evaluates the company's entire asset base.",
+      "Standards, onboarding docs and technical support for other React teams."] },
+    stack: ["React", "TypeScript", "Webpack", "Datadog", "Azure CI/CD"] },
+  { id: "picpay", name: "PicPay Bank", city: "sp", from: [2025, 2], to: [2026, 8],
+    pt: { role: "Engenheira Front-End · Crédito", tag: "banco digital", bullets: [
+      "Única engenheira front-end web no Crédito de um banco com milhões de clientes.",
+      "Liderei o front-end de um produto de análise de crédito com IA, em Next.js.",
+      "Responsável pela Credit Desk, usada pela alta direção para gerir limites de crédito.",
+      "Conduzi a migração para React 19 com Suspense por seção e tirei a aplicação do monorepo."] },
+    en: { role: "Front-End Engineer · Credit", tag: "digital bank", bullets: [
+      "Sole web front-end engineer in Credit at a bank serving millions of customers.",
+      "Led the front-end of an AI-powered credit analysis product in Next.js.",
+      "Owned Credit Desk, used by senior leadership to manage credit limits.",
+      "Led the React 19 migration with per-section Suspense and moved the app out of the monorepo."] },
+    stack: ["React 19", "Next.js", "TypeScript", "Jest", "Cypress", "Dynatrace"] }
+];
+
+const CASES = [
+  { co: "PicPay Bank", year: "2025",
+    pt: { title: "Análise de crédito com IA", metric: "↑ capacidade operacional", sum: "Front-end de um produto que coloca IA no fluxo dos analistas de crédito.",
+      ch: "Analistas precisavam cruzar muitas fontes de dados para cada avaliação, num processo lento e manual.",
+      so: "Liderei o front-end em Next.js, junto com os times de backend e IA, reunindo dados e sugestões do modelo num fluxo único." },
+    en: { title: "AI-powered credit analysis", metric: "↑ operational capacity", sum: "Front-end of a product that brings AI into credit analysts' workflow.",
+      ch: "Analysts had to cross-reference many data sources for every assessment, a slow and manual process.",
+      so: "Led the front-end in Next.js with backend and AI teams, bringing data and model suggestions into one flow." },
+    stack: ["Next.js", "React", "TypeScript", "IA"] },
+  { co: "PicPay Bank", year: "2025",
+    pt: { title: "Credit Desk", metric: "usada pela alta direção", sum: "Plataforma para gerir limites de crédito com dados financeiros consolidados.",
+      ch: "Consolidar dívidas, ativos, exposição e histórico numa visão confiável, com dados sensíveis e em ambiente regulado.",
+      so: "Fui responsável pela plataforma em React e TypeScript, priorizando desempenho e usabilidade, com observabilidade via Dynatrace e Argo." },
+    en: { title: "Credit Desk", metric: "used by senior leadership", sum: "Platform to manage credit limits with consolidated financial data.",
+      ch: "Consolidate debt, assets, exposure and history into one reliable view, with sensitive data in a regulated environment.",
+      so: "Owned the platform in React and TypeScript, prioritizing performance and usability, with observability through Dynatrace and Argo." },
+    stack: ["React", "TypeScript", "Dynatrace", "Argo"] },
+  { co: "PicPay Bank", year: "2025",
+    pt: { title: "Migração para React 19", metric: "carregamento progressivo", sum: "Migração das aplicações logo após a versão estabilizar.",
+      ch: "Telas com múltiplas fontes de dados travavam até tudo carregar, e o código vivia num monorepo difícil de manter.",
+      so: "Levantei os breaking changes, migrei para React 19 com Suspense por seção e separei a aplicação em repositório próprio." },
+    en: { title: "React 19 migration", metric: "progressive loading", sum: "Migrated the apps right after the release stabilized.",
+      ch: "Screens with multiple data sources blocked until everything loaded, and the code lived in a hard-to-maintain monorepo.",
+      so: "Mapped breaking changes, migrated to React 19 with per-section Suspense and moved the app to its own repository." },
+    stack: ["React 19", "Suspense", "CI/CD"] },
+  { co: "Localiza&Co", year: "2024",
+    pt: { title: "Motor de análise de ativos", metric: "decisões estratégicas", sum: "Aplicação que avalia toda a base de ativos da empresa.",
+      ch: "Transformar o resultado de um motor de análise sobre toda a base de ativos em métricas claras para a liderança.",
+      so: "Defini a arquitetura do zero (React, TypeScript, Webpack), com monitoramento no Datadog e deploys pela Azure." },
+    en: { title: "Asset analysis engine", metric: "strategic decisions", sum: "Application that evaluates the company's entire asset base.",
+      ch: "Turn the output of an analysis engine over the whole asset base into clear metrics for leadership.",
+      so: "Designed the architecture from scratch (React, TypeScript, Webpack), with Datadog monitoring and Azure deployments." },
+    stack: ["React", "TypeScript", "Webpack", "Datadog"] },
+  { co: "Localiza&Co", year: "2024",
+    pt: { title: "Referência técnica de front-end", metric: "padrões para vários times", sum: "Única engenheira front-end da unidade, apoiando outros times.",
+      ch: "Times diferentes usando React sem padrões comuns, com problemas recorrentes e onboarding lento.",
+      so: "Defini padrões e diretrizes, escrevi a documentação de onboarding e ajudei outros times a resolver problemas complexos de React." },
+    en: { title: "Front-end technical reference", metric: "standards for many teams", sum: "The unit's sole front-end engineer, supporting other teams.",
+      ch: "Different teams using React without shared standards, with recurring issues and slow onboarding.",
+      so: "Defined standards and guidelines, wrote onboarding docs and helped other teams solve complex React problems." },
+    stack: ["React", "TypeScript", "Docs", "Code review"] },
+  { co: "QESH · dti digital", year: "2022–24",
+    pt: { title: "Bancos white-label & design systems", metric: "B2C + B2B", sum: "Plataformas bancárias e frameworks de componentes reutilizáveis.",
+      ch: "Atender vários clientes financeiros com a mesma base, sem perder consistência visual nem velocidade.",
+      so: "Participei da criação de um framework de componentes na QESH e apliquei Atomic Design na plataforma do Banco FIDIS na dti." },
+    en: { title: "White-label banking & design systems", metric: "B2C + B2B", sum: "Banking platforms and reusable component frameworks.",
+      ch: "Serve many financial clients from one codebase without losing visual consistency or speed.",
+      so: "Helped build a component framework at QESH and applied Atomic Design to Banco FIDIS' platform at dti." },
+    stack: ["React", "Tailwind", "Atomic Design"] }
+];
+
+const FALLBACK_REPOS = [
+  { name: "bistro", description: "Plataforma digital interativa para Bistro premium — tablet por mesa, pedidos, realtime e painel admin", language: "TypeScript", updated_at: "2026-06-16", html_url: "https://github.com/anajudith/bistro" },
+  { name: "FlashCardsApp", description: "Projeto criado para fins educativos", language: "TypeScript", updated_at: "2025-12-25", html_url: "https://github.com/anajudith/FlashCardsApp" },
+  { name: "ticketLock", description: "Booking tickets for shows: registration, consultation, editing and cancellation.", language: "TypeScript", updated_at: "2023-12-07", html_url: "https://github.com/anajudith/ticketLock" },
+  { name: "Feira", description: "Projeto desenvolvido para estudos de Context API.", language: "JavaScript", updated_at: "2023-03-13", html_url: "https://github.com/anajudith/Feira" }
+];
+
+/* =====================================================================
+   HELPERS / STATE
+   ===================================================================== */
+const $ = s => document.querySelector(s);
+const $$ = s => [...document.querySelectorAll(s)];
+const REDUCED = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const FINE = matchMedia("(hover: hover) and (pointer: fine)").matches;
+let lang = localStorage.getItem("lang") || ((navigator.language || "pt").toLowerCase().startsWith("pt") ? "pt" : "en");
+const t = k => T[lang][k];
+const fmt = d => d ? `${MONTHS[lang][d[1] - 1]} ${d[0]}` : t("present");
+
+function splitWords(el) {
+  const tmp = document.createElement("div"); tmp.innerHTML = el.innerHTML;
+  let i = 0; const out = [];
+  tmp.childNodes.forEach(node => {
+    const isEm = node.nodeType === 1;
+    node.textContent.split(/(\s+)/).forEach(part => {
+      if (!part) return;
+      if (/^\s+$/.test(part)) { out.push(" "); return; }
+      out.push(`<span class="w"><span style="--i:${i++}">${isEm ? `<em>${part}</em>` : part}</span></span>`);
+    });
+  });
+  el.innerHTML = out.join("");
+}
+
+/* =====================================================================
+   I18N
+   ===================================================================== */
+function applyLang() {
+  document.documentElement.lang = lang === "pt" ? "pt-BR" : "en";
+  $$("[data-i18n]").forEach(el => {
+    el.innerHTML = t(el.dataset.i18n);
+    if (el.classList.contains("split")) splitWords(el);
+  });
+  $$(".lang button").forEach(b => b.classList.toggle("on", b.dataset.lang === lang));
+  $$("[data-cv]").forEach(a => a.href = lang === "pt" ? "assets/Ana_Judith_Curriculo_Frontend_PT.pdf" : "assets/Ana_Judith_Resume_Frontend_EN.pdf");
+  renderChapters(); renderBento(); renderPrinciples(); renderDial(); renderRepos();
+  observeReveals();
+  bindHover();
+}
+$$(".lang button").forEach(b => b.addEventListener("click", () => {
+  if (b.dataset.lang === lang) return;
+  lang = b.dataset.lang; localStorage.setItem("lang", lang); applyLang();
+  $$(".split, .fade").forEach(el => el.classList.add("in"));
+}));
+
+/* =====================================================================
+   LOADER
+   ===================================================================== */
+function runLoader(done) {
+  const L = $("#loader");
+  if (REDUCED || sessionStorage.getItem("seen")) { L.remove(); document.body.classList.remove("loading"); return done(); }
+  sessionStorage.setItem("seen", 1);
+  const t0 = performance.now(), dur = 1300;
+  (function f(now) {
+    const p = Math.min(1, (now - t0) / dur);
+    $("#lcount").textContent = Math.round(100 * (1 - Math.pow(1 - p, 3)));
+    if (p < 1) return requestAnimationFrame(f);
+    L.classList.add("done"); document.body.classList.remove("loading");
+    setTimeout(done, 350); setTimeout(() => L.remove(), 1200);
+  })(t0);
+}
+
+/* =====================================================================
+   REVEALS
+   ===================================================================== */
+const revealIO = new IntersectionObserver(es => es.forEach(e => {
+  if (e.isIntersecting) { e.target.classList.add("in"); revealIO.unobserve(e.target); }
+}), { threshold: .12, rootMargin: "0px 0px -6% 0px" });
+let started = false;
+function observeReveals() { if (!started) return; $$(".split:not(.in), .fade:not(.in), .edu-row:not(.in)").forEach(el => revealIO.observe(el)); }
+
+/* =====================================================================
+   MAGNETIC BUTTONS
+   ===================================================================== */
+function bindHover() {
+  if (!FINE) return;
+  $$(".magnetic").forEach(el => {
+    if (el._m) return; el._m = 1;
+    el.addEventListener("pointermove", e => {
+      const r = el.getBoundingClientRect();
+      el.style.transform = `translate(${(e.clientX - r.left - r.width / 2) * .25}px, ${(e.clientY - r.top - r.height / 2) * .35}px)`;
+    });
+    el.addEventListener("pointerleave", () => { el.style.transition = "transform .6s cubic-bezier(.16,1,.3,1)"; el.style.transform = ""; setTimeout(() => el.style.transition = "", 600); });
+  });
+}
+
+/* =====================================================================
+   FOOTER YEAR
+   ===================================================================== */
+$("#yr").textContent = new Date().getFullYear();
+
+/* =====================================================================
+   JOURNEY: chapters + globe
+   ===================================================================== */
+let activeChapter = 0;
+const chapterIO = new IntersectionObserver(es => es.forEach(e => {
+  if (e.isIntersecting) setChapter($$(".chapter").indexOf(e.target));
+}), { rootMargin: "-45% 0px -45% 0px" });
+
+function renderChapters() {
+  const I = t("intro"), O = t("outro");
+  const chap = c => {
+    const L = c[lang];
+    return `<article class="chapter" data-city="${c.city}">
+      <div class="yr">${c.from[0]}</div>
+      <h3>${c.name}</h3>
+      <div class="role">${L.role}</div>
+      <div class="meta mono"><span>${fmt(c.from)} — ${fmt(c.to)}</span><span>${CITIES[c.city].name}</span><span>${L.tag}</span></div>
+      <ul>${L.bullets.map(b => `<li>${b}</li>`).join("")}</ul>
+    </article>`;
+  };
+  $("#chapters").innerHTML =
+    `<article class="chapter" data-city="intro"><div class="yr">${I.yr}</div><h3>${I.h}</h3><p class="intro-p">${I.p}</p></article>` +
+    COMPANIES.map(chap).join("") +
+    `<article class="chapter" data-city="outro"><div class="yr">${O.yr}</div><h3>${O.h}</h3><p class="intro-p">${O.p}</p><a class="cta-line" href="#contact" data-hover>${O.cta}</a></article>`;
+  $$(".chapter").forEach(c => chapterIO.observe(c));
+  setChapter(activeChapter);
+}
+
+function setChapter(i) {
+  activeChapter = i;
+  $$(".chapter").forEach((c, j) => c.classList.toggle("active", j === i));
+  const key = $$(".chapter")[i]?.dataset.city;
+  if (globe.ready) globe.focus(key, i);
+  const city = CITIES[key];
+  $("#hudCity").innerHTML = city ? `<b>${city.name}</b>` : (key === "outro" ? "<b>→ ?</b>" : `<b>${lang === "pt" ? "Brasil" : "Brazil"}</b>`);
+}
+
+const globe = (() => {
+  const canvas = $("#globe"), ctx = canvas.getContext("2d");
+  let W = 0, H = 0, R = 0, dpr = 1;
+  const state = { lon: -52, lat: -14, k: 1 }, target = { lon: -52, lat: -14, k: 1 };
+  let dots = [], brazil = [], route = [], routeP = 0, routeTarget = 0, dragging = false, last = null, visible = true;
+  const t0 = performance.now();
+  const api = { ready: false };
+
+  function size() {
+    const r = canvas.getBoundingClientRect(); dpr = Math.min(2, devicePixelRatio || 1);
+    W = canvas.width = Math.max(1, r.width * dpr); H = canvas.height = Math.max(1, r.height * dpr); R = Math.min(W, H) * .42;
+  }
+  addEventListener("resize", size);
+  new IntersectionObserver(es => { visible = es[0].isIntersecting; }).observe(canvas);
+
+  async function init() {
+    if (!window.d3 || !d3.geoOrthographic || !window.topojson) throw new Error("libs");
+    const world = await fetch("https://cdn.jsdelivr.net/npm/world-atlas@2/countries-110m.json").then(r => r.json());
+    const land = topojson.feature(world, world.objects.land);
+    const br = topojson.feature(world, world.objects.countries).features.find(f => f.id === "076");
+    // rasterise land + Brazil into an equirectangular mask, then sample evenly spaced dots
+    const MW = 1440, MH = 720, off = document.createElement("canvas"); off.width = MW; off.height = MH;
+    const oc = off.getContext("2d", { willReadFrequently: true });
+    const eq = d3.geoEquirectangular().scale(MW / (2 * Math.PI)).translate([MW / 2, MH / 2]);
+    const p = d3.geoPath(eq, oc);
+    oc.fillStyle = "#00f"; oc.beginPath(); p(land); oc.fill();
+    oc.fillStyle = "#f00"; oc.beginPath(); p(br); oc.fill();
+    const img = oc.getImageData(0, 0, MW, MH).data;
+    const sample = (step, keep) => {
+      for (let lat = -84; lat <= 84; lat += step) {
+        const ls = step / Math.cos(lat * Math.PI / 180);
+        for (let lon = -180; lon < 180; lon += ls) {
+          const [x, y] = eq([lon, lat]); const idx = (Math.floor(y) * MW + Math.floor(x)) * 4;
+          keep(img[idx] > 128, img[idx + 2] > 128, [lon, lat]);
+        }
+      }
+    };
+    sample(1.25, (isBr, isLand, c) => { if (isLand && !isBr) dots.push(c); });
+    sample(.62, (isBr, _, c) => { if (isBr) brazil.push(c); });
+    route = COMPANIES.map(c => [CITIES[c.city].lon, CITIES[c.city].lat]);
+    size(); api.ready = true; api.focus($$(".chapter")[activeChapter]?.dataset.city, activeChapter);
+    requestAnimationFrame(frame);
+  }
+
+  api.focus = (key, idx) => {
+    const city = CITIES[key];
+    if (city) { target.lon = city.lon; target.lat = city.lat; target.k = 3.4; }
+    else if (key === "outro") { target.lon = -46; target.lat = -18; target.k = 2.2; }
+    else { target.lon = -52; target.lat = -14; target.k = 1; }
+    routeTarget = key === "outro" ? route.length - 1 : Math.max(0, idx - 1);
+  };
+
+  function frame(now) {
+    requestAnimationFrame(frame);
+    if (!visible) return;
+    const idle = $$(".chapter")[activeChapter]?.dataset.city === "intro" && !dragging;
+    if (idle && !REDUCED) target.lon = -52 + Math.sin((now - t0) / 4000) * 14;
+    const e = REDUCED ? 1 : .055;
+    state.lon += (target.lon - state.lon) * e; state.lat += (target.lat - state.lat) * e; state.k += (target.k - state.k) * e;
+    routeP += (routeTarget - routeP) * (REDUCED ? 1 : .04);
+    draw(now);
+  }
+
+  function draw(now) {
+    const scale = R * state.k;
+    const proj = d3.geoOrthographic().scale(scale).translate([W / 2, H / 2]).rotate([-state.lon, -state.lat]).clipAngle(90);
+    const path = d3.geoPath(proj, ctx);
+    ctx.clearRect(0, 0, W, H);
+    const g = ctx.createRadialGradient(W / 2 - scale * .3, H / 2 - scale * .35, scale * .1, W / 2, H / 2, scale);
+    g.addColorStop(0, "#1a1a1d"); g.addColorStop(1, "#0d0d0f");
+    ctx.beginPath(); path({ type: "Sphere" }); ctx.fillStyle = g; ctx.fill();
+    ctx.strokeStyle = "rgba(243,241,234,.12)"; ctx.lineWidth = dpr; ctx.stroke();
+    ctx.beginPath(); path(d3.geoGraticule10()); ctx.strokeStyle = "rgba(243,241,234,.035)"; ctx.stroke();
+
+    const l0 = state.lon * Math.PI / 180, p0 = state.lat * Math.PI / 180, sp0 = Math.sin(p0), cp0 = Math.cos(p0);
+    const ds = Math.max(.9, Math.min(2.6, scale / 300)) * dpr;
+    const plot = (arr, color, size) => {
+      ctx.fillStyle = color;
+      for (let i = 0; i < arr.length; i++) {
+        const lon = arr[i][0] * Math.PI / 180, lat = arr[i][1] * Math.PI / 180;
+        const c = sp0 * Math.sin(lat) + cp0 * Math.cos(lat) * Math.cos(lon - l0);
+        if (c <= 0) continue;
+        const q = proj(arr[i]); if (!q || q[0] < -10 || q[0] > W + 10 || q[1] < -10 || q[1] > H + 10) continue;
+        const s = size * (.45 + .55 * c);
+        ctx.globalAlpha = .25 + .75 * c;
+        ctx.fillRect(q[0] - s / 2, q[1] - s / 2, s, s);
+      }
+      ctx.globalAlpha = 1;
+    };
+    plot(dots, "#5d5c57", ds);
+    plot(brazil, "#b9a6ff", ds * 1.05);
+
+    if (route.length > 1 && routeP > .01) {
+      const pts = [route[0]]; const n = Math.floor(routeP), f = routeP - n;
+      for (let i = 1; i <= n && i < route.length; i++) pts.push(route[i]);
+      if (n + 1 < route.length && f > 0) pts.push(d3.geoInterpolate(route[n], route[n + 1])(f));
+      const coords = [];
+      for (let i = 1; i < pts.length; i++) { const it = d3.geoInterpolate(pts[i - 1], pts[i]); for (let s = 0; s <= 20; s++) coords.push(it(s / 20)); }
+      if (coords.length) {
+        ctx.beginPath(); path({ type: "LineString", coordinates: coords });
+        ctx.strokeStyle = "#f3f1ea"; ctx.lineWidth = 1.6 * dpr; ctx.setLineDash([4 * dpr, 4 * dpr]); ctx.lineDashOffset = -now / 40; ctx.stroke(); ctx.setLineDash([]);
+      }
+    }
+    const activeKey = $$(".chapter")[activeChapter]?.dataset.city;
+    Object.entries(CITIES).forEach(([key, c]) => {
+      const lon = c.lon * Math.PI / 180, lat = c.lat * Math.PI / 180;
+      if (sp0 * Math.sin(lat) + cp0 * Math.cos(lat) * Math.cos(lon - l0) <= 0) return;
+      const [x, y] = proj([c.lon, c.lat]); const on = key === activeKey;
+      const pulse = (now / 1400) % 1;
+      if (on) { ctx.beginPath(); ctx.arc(x, y, (8 + pulse * 26) * dpr, 0, 7); ctx.strokeStyle = `rgba(185,166,255,${1 - pulse})`; ctx.lineWidth = 1.5 * dpr; ctx.stroke(); }
+      ctx.beginPath(); ctx.arc(x, y, (on ? 6 : 4) * dpr, 0, 7); ctx.fillStyle = on ? "#b9a6ff" : "#f3f1ea"; ctx.fill();
+      ctx.lineWidth = 2.5 * dpr; ctx.strokeStyle = "#0a0a0b"; ctx.stroke();
+      if (state.k > 2.2) {
+        ctx.font = `500 ${11 * dpr}px "JetBrains Mono", monospace`; ctx.textBaseline = "middle";
+        const label = c.name.split(",")[0].toUpperCase();
+        ctx.lineWidth = 4 * dpr; ctx.strokeStyle = "#0a0a0b"; ctx.strokeText(label, x + 12 * dpr, y);
+        ctx.fillStyle = on ? "#b9a6ff" : "#f3f1ea"; ctx.fillText(label, x + 12 * dpr, y);
+      }
+    });
+  }
+
+  canvas.addEventListener("pointerdown", e => { dragging = true; last = [e.clientX, e.clientY]; canvas.setPointerCapture(e.pointerId); });
+  canvas.addEventListener("pointermove", e => {
+    if (!dragging) return;
+    const k = .35 / state.k, dx = e.clientX - last[0], dy = e.clientY - last[1]; last = [e.clientX, e.clientY];
+    target.lon -= dx * k; target.lat = Math.max(-80, Math.min(80, target.lat + dy * k));
+    state.lon = target.lon; state.lat = target.lat;
+  });
+  const end = () => { dragging = false; };
+  canvas.addEventListener("pointerup", end); canvas.addEventListener("pointercancel", end);
+
+  init().catch(() => { const fb = $("#globeFallback"); fb.style.display = "grid"; fb.textContent = "◌"; });
+  return api;
+})();
+
+/* =====================================================================
+   WORK (bento + modal)
+   ===================================================================== */
+function renderBento() {
+  $("#bento").innerHTML = CASES.map((c, i) => {
+    const L = c[lang];
+    return `<button class="case fade" data-i="${i}" data-hover aria-label="${L.title} — ${t("work.open")}">
+      <div class="c-top mono"><span class="c-num">${String(i + 1).padStart(2, "0")}</span><span>${c.co} · ${c.year}</span></div>
+      <h3>${L.title}</h3>
+      <div class="c-metric">${L.metric}</div>
+      <p>${L.sum}</p>
+      <span class="c-open" aria-hidden="true">↗</span>
+    </button>`;
+  }).join("");
+  $$(".case").forEach(el => {
+    el.addEventListener("pointermove", e => { const r = el.getBoundingClientRect(); el.style.setProperty("--x", `${e.clientX - r.left}px`); el.style.setProperty("--y", `${e.clientY - r.top}px`); });
+    el.addEventListener("click", () => openCase(+el.dataset.i));
+  });
+}
+const modal = $("#modal");
+function openCase(i) {
+  const c = CASES[i], L = c[lang];
+  $("#mBody").innerHTML = `<div class="mono" style="color:var(--dim)"><span style="color:var(--accent)">${String(i + 1).padStart(2, "0")}</span> · ${c.co} · ${c.year}</div>
+    <h3>${L.title}</h3><div style="font-family:var(--serif);font-style:italic;font-size:24px;color:var(--accent)">${L.metric}</div>
+    <div class="m-grid"><div><h4 class="mono">${t("work.challenge")}</h4><p>${L.ch}</p></div><div><h4 class="mono">${t("work.solution")}</h4><p>${L.so}</p></div></div>
+    <div style="display:flex;gap:6px;flex-wrap:wrap">${c.stack.map(s => `<span class="tag">${s}</span>`).join("")}</div>`;
+  modal.showModal(); bindHover();
+}
+$("#mClose").addEventListener("click", () => modal.close());
+modal.addEventListener("click", e => { if (e.target === modal) modal.close(); });
+
+/* =====================================================================
+   HOW (accordion + dial)
+   ===================================================================== */
+let openPr = 0;
+function renderPrinciples() {
+  $("#principles").innerHTML = t("principles").map(([h, p], i) => `
+    <div class="pr${i === openPr ? " open" : ""}">
+      <button aria-expanded="${i === openPr}" data-hover><span class="n mono">0${i + 1}</span><h3>${h}</h3><span class="plus"></span></button>
+      <div class="body"><div><p>${p}</p></div></div>
+    </div>`).join("");
+  $$(".pr button").forEach((b, i) => b.addEventListener("click", () => {
+    openPr = openPr === i ? -1 : i;
+    $$(".pr").forEach((el, j) => { el.classList.toggle("open", j === openPr); el.querySelector("button").setAttribute("aria-expanded", j === openPr); });
+  }));
+}
+
+let daySel = 1, dayTouched = false, dayTimer = null;
+const CX = 200, CY = 200, RD = 138;
+const ang = h => (h / 24) * Math.PI * 2 - Math.PI / 2;
+const pt = (h, r) => [CX + Math.cos(ang(h)) * r, CY + Math.sin(ang(h)) * r];
+const hhmm = h => `${String(Math.floor(h)).padStart(2, "0")}:${h % 1 ? "30" : "00"}`;
+function arc(a, b, r) {
+  const [x1, y1] = pt(a, r), [x2, y2] = pt(b - .06, r);
+  return `M${x1},${y1} A${r},${r} 0 ${b - a > 12 ? 1 : 0} 1 ${x2},${y2}`;
+}
+function renderDial() {
+  const D = t("day");
+  let s = "";
+  for (let h = 0; h < 24; h++) {
+    const major = h % 3 === 0; const [x1, y1] = pt(h, RD + 18), [x2, y2] = pt(h, RD + (major ? 28 : 23));
+    s += `<line class="tick${major ? " major" : ""}" x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}"/>`;
+    if (major) { const [lx, ly] = pt(h, RD + 42); s += `<text class="lbl" x="${lx}" y="${ly}">${String(h).padStart(2, "0")}</text>`; }
+  }
+  s += `<circle cx="${CX}" cy="${CY}" r="${RD}" fill="none" stroke="#1c1c1f" stroke-width="22"/>`;
+  D.forEach((d, i) => s += `<path class="slot" data-i="${i}" d="${arc(d[0], d[1], RD)}"/>`);
+  s += `<line class="hand" id="hand" x1="${CX}" y1="${CY}" x2="${CX}" y2="${CY - RD}"/><circle class="knob" id="knob" cx="${CX}" cy="${CY - RD}" r="11"/>`;
+  s += `<text class="c-time" id="cTime" x="${CX}" y="${CY + 6}"></text><text class="c-sub" id="cSub" x="${CX}" y="${CY + 32}"></text>`;
+  $("#dial").innerHTML = s;
+  $("#rituals").innerHTML = t("rituals").map(r => `<b>${r}</b>`).join("");
+  $$("#dial .slot").forEach(p => p.addEventListener("pointerdown", e => { e.stopPropagation(); dayTouched = true; setDay(+p.dataset.i); }));
+  setDay(daySel, true);
+}
+function paintDay(i) {
+  const d = t("day")[i];
+  $$("#dial .slot").forEach((p, j) => p.classList.toggle("on", j === i));
+  $("#cTime").textContent = hhmm(d[0]); $("#cSub").textContent = `→ ${hhmm(d[1])}`;
+  $$("#rituals b").forEach(b => b.classList.toggle("lit", d[4].includes(b.textContent)));
+  $("#moment").innerHTML = `<h4>${d[2]}</h4><p>${d[3]}</p><div class="tags">${d[5].map(x => `<span class="tag">${x}</span>`).join("")}</div>`;
+}
+function setDay(i, instant) {
+  daySel = i; const d = t("day")[i];
+  handTo((d[0] + d[1]) / 2, instant); paintDay(i);
+  if (!instant && !REDUCED) $("#moment").animate([{ opacity: 0, transform: "translateY(10px)" }, { opacity: 1, transform: "none" }], { duration: 500, easing: "cubic-bezier(.16,1,.3,1)" });
+}
+let handH = 10.75, handAnim;
+function placeHand(h) {
+  const [x, y] = pt(h, RD);
+  $("#hand")?.setAttribute("x2", x); $("#hand")?.setAttribute("y2", y); $("#knob")?.setAttribute("cx", x); $("#knob")?.setAttribute("cy", y);
+}
+function handTo(h, instant) {
+  cancelAnimationFrame(handAnim);
+  let from = handH; if (h - from > 12) from += 24; if (from - h > 12) from -= 24;
+  const t0 = performance.now(), dur = instant || REDUCED ? 0 : 700;
+  (function f(now) {
+    const p = dur ? Math.min(1, (now - t0) / dur) : 1, e = 1 - Math.pow(1 - p, 4);
+    handH = ((from + (h - from) * e) + 24) % 24; placeHand(handH);
+    if (p < 1) handAnim = requestAnimationFrame(f);
+  })(t0);
+}
+(() => {
+  const svg = $("#dial"); let drag = false;
+  const hourAt = e => {
+    const r = svg.getBoundingClientRect(); const x = (e.clientX - r.left) / r.width * 400 - CX, y = (e.clientY - r.top) / r.height * 400 - CY;
+    let a = Math.atan2(y, x) + Math.PI / 2; if (a < 0) a += Math.PI * 2; return a / (Math.PI * 2) * 24;
+  };
+  const pick = h => {
+    const D = t("day"); let best = 0, bd = 99;
+    for (let i = 0; i < D.length; i++) {
+      const [a, b] = D[i]; if (h >= a && h <= b) return i;
+      const m = (a + b) / 2, dist = Math.min(Math.abs(h - m), 24 - Math.abs(h - m));
+      if (dist < bd) { bd = dist; best = i; }
+    }
+    return best;
+  };
+  const move = e => {
+    if (!drag) return; const h = hourAt(e);
+    cancelAnimationFrame(handAnim); handH = h; placeHand(h);
+    const i = pick(h); if (i !== daySel) { daySel = i; paintDay(i); }
+  };
+  svg.addEventListener("pointerdown", e => { drag = true; dayTouched = true; svg.setPointerCapture(e.pointerId); move(e); });
+  svg.addEventListener("pointermove", move);
+  const up = () => { if (!drag) return; drag = false; setDay(daySel); };
+  svg.addEventListener("pointerup", up); svg.addEventListener("pointercancel", up);
+  svg.tabIndex = 0;
+  svg.addEventListener("keydown", e => {
+    const n = t("day").length;
+    if (e.key === "ArrowRight" || e.key === "ArrowDown") { e.preventDefault(); dayTouched = true; setDay((daySel + 1) % n); }
+    if (e.key === "ArrowLeft" || e.key === "ArrowUp") { e.preventDefault(); dayTouched = true; setDay((daySel - 1 + n) % n); }
+  });
+  new IntersectionObserver(es => es.forEach(e => {
+    if (e.isIntersecting && !dayTimer && !REDUCED) dayTimer = setInterval(() => { if (dayTouched) return clearInterval(dayTimer); setDay((daySel + 1) % t("day").length); }, 3400);
+  }), { threshold: .4 }).observe(svg);
+})();
+
+/* =====================================================================
+   LAB (GitHub)
+   ===================================================================== */
+let repos = null;
+async function loadRepos() {
+  try {
+    const r = await fetch("https://api.github.com/users/anajudith/repos?per_page=100&sort=updated").then(x => x.ok ? x.json() : null);
+    repos = Array.isArray(r) ? r.filter(x => !x.fork && x.name !== "anajudith" && x.description).slice(0, 5) : FALLBACK_REPOS;
+  } catch { repos = FALLBACK_REPOS; }
+  renderRepos();
+}
+function renderRepos() {
+  if (!repos) return;
+  $("#repos").innerHTML = repos.map((r, i) => `
+    <a class="repo" href="${r.html_url}" target="_blank" rel="noopener" data-hover>
+      <span class="r-n mono">${String(i + 1).padStart(2, "0")}</span>
+      <h3>${r.name}</h3>
+      <span class="r-desc">${r.description || t("lab.nodesc")}</span>
+      <span class="r-lang mono">${r.language || "—"}</span>
+      <span class="r-yr mono">${new Date(r.updated_at).getFullYear()}</span>
+      <span class="r-arrow">→</span>
+    </a>`).join("");
+  bindHover();
+}
+
+/* =====================================================================
+   CONTACT
+   ===================================================================== */
+$("#copyMail").addEventListener("click", async () => {
+  try { await navigator.clipboard.writeText("ana-judth@hotmail.com"); } catch { location.href = "mailto:ana-judth@hotmail.com"; return; }
+  const tt = $("#toast"); tt.textContent = t("copied"); tt.classList.add("show"); setTimeout(() => tt.classList.remove("show"), 2200);
+});
+
+/* =====================================================================
+   CAT — walks along the bottom as you scroll
+   ===================================================================== */
+(() => {
+  const cat = $("#cat"), bubble = $("#catBubble");
+  let lastY = scrollY, x = 0, targetX = 0, stopTimer, talkTimer, said = 0;
+  const range = () => innerWidth - cat.offsetWidth - 16;
+  const progress = () => scrollY / Math.max(1, document.documentElement.scrollHeight - innerHeight);
+  function onScroll() {
+    const dy = scrollY - lastY; lastY = scrollY;
+    targetX = 8 + progress() * range();
+    if (Math.abs(dy) < 1) return;
+    cat.classList.toggle("left", dy < 0);
+    cat.classList.add("walking"); cat.classList.remove("sitting");
+    clearTimeout(stopTimer);
+    stopTimer = setTimeout(() => { cat.classList.remove("walking"); cat.classList.add("sitting"); }, 260);
+  }
+  addEventListener("scroll", onScroll, { passive: true });
+  addEventListener("resize", () => { targetX = 8 + progress() * range(); });
+  targetX = x = 8 + progress() * range();
+  (function loop() {
+    x += (targetX - x) * (REDUCED ? 1 : .12);
+    cat.style.transform = `translateX(${x}px)`;
+    requestAnimationFrame(loop);
+  })();
+  cat.addEventListener("click", () => {
+    const lines = t("cat"); bubble.textContent = lines[said++ % lines.length];
+    cat.classList.add("talk"); clearTimeout(talkTimer);
+    talkTimer = setTimeout(() => cat.classList.remove("talk"), 2200);
+  });
+})();
+
+/* =====================================================================
+   BOOT
+   ===================================================================== */
+applyLang();
+loadRepos();
+runLoader(() => { started = true; observeReveals(); });
+</script>
+</body>
+</html>
