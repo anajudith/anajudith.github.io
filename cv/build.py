@@ -38,9 +38,9 @@ CONTENT = {
             ("Arquitetura & Build", "Arquitetura front-end, Webpack, modernização de legado, separação de monorepo em repositórios independentes"),
             ("Testes & Qualidade", "Jest (unitários), Cypress (end-to-end), code review"),
             ("Observabilidade", "Dynatrace, Datadog, Argo"),
-            ("APIs & Integração", "REST, GraphQL, Swagger/OpenAPI, Postman, RabbitMQ · noções de backend em Java e .NET Core"),
-            ("Cloud & DevOps", "Azure (deploys e pipelines de CI/CD)"),
-            ("IA no desenvolvimento", "Claude, Codex (produtividade, code review e qualidade de código)"),
+            ("APIs & Integração", "REST, GraphQL, Swagger/OpenAPI, Postman, RabbitMQ · backend com Java 21, Spring Boot (microsserviços) e .NET Core"),
+            ("Cloud & DevOps", "Azure (pipelines de CI/CD), Docker, Kubernetes, Argo CD"),
+            ("IA no desenvolvimento", "Claude (skills personalizadas para padrão de código, code review e detecção de bugs), Codex, GitHub Copilot, integração de LLM em produto"),
         ],
         "exp": [
             ("PicPay Bank", "Engenheira Front-End · Crédito", "São Paulo, Brasil", "Fev 2025 – Ago 2026", [
@@ -51,6 +51,7 @@ CONTENT = {
                 "Migrei a aplicação de um monorepo para repositório próprio, tornando manutenção e deploy mais previsíveis e melhorando desempenho e estabilidade.",
                 "Desenvolvimento de aplicações escaláveis com React e TypeScript em ambiente bancário regulado, com dados financeiros sensíveis, priorizando desempenho, usabilidade e manutenibilidade.",
                 "Observabilidade e monitoramento de performance com Dynatrace e Argo; testes unitários com Jest e end-to-end com Cypress.",
+                "IA aplicada à engenharia: criei <b>skills personalizadas no Claude</b> que garantem o padrão de construção do time, fazem code review automatizado e apontam bugs antes do PR; uso diário de Claude e Codex para acelerar entregas sem abrir mão da qualidade.",
                 "Integração de APIs REST em colaboração próxima com times de backend e IA, contribuindo também em endpoints documentados em Swagger/OpenAPI.",
             ]),
             ("Localiza&Co", "Engenheira Front-End · Unidade de Negócio Financeira", "Belo Horizonte, Brasil", "Jan 2024 – Fev 2025", [
@@ -61,12 +62,14 @@ CONTENT = {
                 "Contribuição para roadmaps de modernização de aplicações legadas, definindo prioridades técnicas.",
                 "Documentação técnica e diretrizes de projeto para onboarding; apoio a outros times React na resolução de problemas complexos.",
                 "Monitoramento com Datadog (dashboards e alertas), testes com Jest e deploys/pipelines de CI/CD na Azure.",
+                "Uso do <b>GitHub Copilot</b> no dia a dia para acelerar componentes, testes unitários e refatorações de legado, ganhando velocidade de entrega com qualidade.",
             ]),
             ("QESH", "Engenheira Front-End", "Belo Horizonte, Brasil", "Mar 2023 – Fev 2024", [
                 "Desenvolvimento de uma plataforma bancária digital personalizável (white-label) utilizada por múltiplos clientes financeiros.",
                 "Fluxos de onboarding e operacionais para clientes pessoa física (B2C) e corporativos (B2B).",
                 "Participação na criação de um <b>framework interno de componentes</b> para padronizar a interface e acelerar a escalabilidade do produto.",
                 "Interfaces responsivas e componentes reutilizáveis com React, TypeScript e Tailwind; testes end-to-end com Cypress.",
+                "Adotei o <b>GitHub Copilot</b> cedo no fluxo de desenvolvimento para acelerar a criação de componentes e testes.",
             ]),
             ("dti digital", "Desenvolvedora Front-End", "Belo Horizonte, Brasil", "Nov 2021 – Nov 2022", [
                 "Desenvolvimento da plataforma de serviços financeiros do Banco FIDIS, instituição bancária da Stellantis.",
@@ -101,9 +104,9 @@ CONTENT = {
             ("Architecture & Build", "Front-end architecture, Webpack, legacy modernization, splitting a monorepo into independent repositories"),
             ("Testing & Quality", "Jest (unit), Cypress (end-to-end), code review"),
             ("Observability", "Dynatrace, Datadog, Argo"),
-            ("APIs & Integration", "REST, GraphQL, Swagger/OpenAPI, Postman, RabbitMQ · working knowledge of Java and .NET Core backends"),
-            ("Cloud & DevOps", "Azure (deployments and CI/CD pipelines)"),
-            ("AI in development", "Claude, Codex (productivity, code review and code quality)"),
+            ("APIs & Integration", "REST, GraphQL, Swagger/OpenAPI, Postman, RabbitMQ · backend with Java 21, Spring Boot (microservices) and .NET Core"),
+            ("Cloud & DevOps", "Azure (CI/CD pipelines), Docker, Kubernetes, Argo CD"),
+            ("AI in development", "Claude (custom skills for code standards, code review and bug detection), Codex, GitHub Copilot, LLM integration in products"),
         ],
         "exp": [
             ("PicPay Bank", "Front-End Engineer · Credit", "São Paulo, Brazil", "Feb 2025 – Aug 2026", [
@@ -114,6 +117,7 @@ CONTENT = {
                 "Moved the application from a monorepo to its own repository, making maintenance and deployments more predictable and improving performance and stability.",
                 "Built scalable React and TypeScript applications in a regulated banking environment with sensitive financial data, prioritizing performance, usability and maintainability.",
                 "Observability and performance monitoring with Dynatrace and Argo; unit tests with Jest and end-to-end tests with Cypress.",
+                "AI-powered engineering: built <b>custom Claude skills</b> that enforce the team's coding standards, run automated code reviews and flag bugs before the PR; daily use of Claude and Codex to ship faster without compromising quality.",
                 "Integrated REST APIs in close collaboration with backend and AI teams, also contributing to endpoints documented with Swagger/OpenAPI.",
             ]),
             ("Localiza&Co", "Front-End Engineer · Financial Business Unit", "Belo Horizonte, Brazil", "Jan 2024 – Feb 2025", [
@@ -124,12 +128,14 @@ CONTENT = {
                 "Contributed to modernization roadmaps for legacy applications, setting technical priorities.",
                 "Wrote technical documentation and project guidelines for onboarding; supported other React teams with complex problems.",
                 "Monitoring with Datadog (dashboards and alerts), testing with Jest and deployments/CI/CD pipelines on Azure.",
+                "Daily use of <b>GitHub Copilot</b> to speed up components, unit tests and legacy refactoring, increasing delivery speed while keeping quality high.",
             ]),
             ("QESH", "Front-End Engineer", "Belo Horizonte, Brazil", "Mar 2023 – Feb 2024", [
                 "Built a customizable (white-label) digital banking platform used by multiple financial clients.",
                 "Onboarding and operational flows for individual (B2C) and business (B2B) customers.",
                 "Helped create an <b>internal component framework</b> to standardize the interface and speed up product scalability.",
                 "Responsive interfaces and reusable components with React, TypeScript and Tailwind; end-to-end tests with Cypress.",
+                "Early adopter of <b>GitHub Copilot</b> in the development workflow to speed up building components and tests.",
             ]),
             ("dti digital", "Front-End Developer", "Belo Horizonte, Brazil", "Nov 2021 – Nov 2022", [
                 "Built the financial services platform for Banco FIDIS, Stellantis' bank.",
@@ -157,7 +163,10 @@ p.summary { text-align: justify; }
 .edu div { display: flex; justify-content: space-between; }
 .edu span { color: #666; font-style: italic; }
 .skills div { margin-bottom: 2px; }
-.job { margin-bottom: 9px; break-inside: avoid-page; }
+.job { margin-bottom: 9px; }
+.job-head { break-after: avoid; }
+li { break-inside: avoid; }
+h2 { break-after: avoid; }
 .job-head { display: flex; justify-content: space-between; align-items: baseline; }
 .job-head b { font-size: 10.4pt; }
 .job-head .role { color: #2bb07f; font-weight: 700; }
@@ -169,8 +178,8 @@ li::marker { color: #2bb07f; }
 """
 
 
-def build(lang: str) -> pathlib.Path:
-    c = CONTENT[lang]
+def build(c: dict, out_dir: pathlib.Path = ROOT) -> pathlib.Path:
+    lang = c.get("lang", "pt")
     edu = "".join(f"<div><span style='font-style:normal;color:#222'>{html.escape(a)} — <b>{html.escape(b)}</b></span><span>{html.escape(d)}</span></div>" for a, b, d in c["edu"])
     skills = "".join(f"<div><b>{html.escape(k)}:</b> {html.escape(v)}</div>" for k, v in c["skills"])
     jobs = ""
@@ -190,7 +199,8 @@ def build(lang: str) -> pathlib.Path:
 <h2>{c['h']['skills']}</h2><div class="skills">{skills}</div>
 <h2>{c['h']['exp']}</h2>{jobs}
 </body></html>"""
-    out = ROOT / f"{c['file']}.html"
+    out_dir.mkdir(parents=True, exist_ok=True)
+    out = out_dir / f"{c['file']}.html"
     out.write_text(doc, encoding="utf-8")
     return out
 
@@ -218,9 +228,9 @@ CONTENT["es"] = {
         ("Arquitectura y Build", "Arquitectura front-end, Webpack, modernización de legado, separación de monorepo en repositorios independientes"),
         ("Pruebas y Calidad", "Jest (unitarias), Cypress (end-to-end), code review"),
         ("Observabilidad", "Dynatrace, Datadog, Argo"),
-        ("APIs e Integración", "REST, GraphQL, Swagger/OpenAPI, Postman, RabbitMQ · nociones de backend en Java y .NET Core"),
-        ("Cloud y DevOps", "Azure (deploys y pipelines de CI/CD)"),
-        ("IA en el desarrollo", "Claude, Codex (productividad, code review y calidad del código)"),
+        ("APIs e Integración", "REST, GraphQL, Swagger/OpenAPI, Postman, RabbitMQ · backend con Java 21, Spring Boot (microservicios) y .NET Core"),
+        ("Cloud y DevOps", "Azure (pipelines de CI/CD), Docker, Kubernetes, Argo CD"),
+        ("IA en el desarrollo", "Claude (skills personalizadas para estándares de código, code review y detección de bugs), Codex, GitHub Copilot, integración de LLM en producto"),
     ],
     "exp": [
         ("PicPay Bank", "Ingeniera Front-End · Crédito", "São Paulo, Brasil", "Feb 2025 – Ago 2026", [
@@ -231,6 +241,7 @@ CONTENT["es"] = {
             "Migré la aplicación de un monorepo a un repositorio propio, haciendo más previsibles el mantenimiento y los deploys y mejorando el rendimiento y la estabilidad.",
             "Desarrollo de aplicaciones escalables con React y TypeScript en un entorno bancario regulado, con datos financieros sensibles, priorizando rendimiento, usabilidad y mantenibilidad.",
             "Observabilidad y monitoreo de rendimiento con Dynatrace y Argo; pruebas unitarias con Jest y end-to-end con Cypress.",
+            "IA aplicada a la ingeniería: creé <b>skills personalizadas en Claude</b> que garantizan los estándares de construcción del equipo, realizan code reviews automatizados y detectan bugs antes del PR; uso diario de Claude y Codex para acelerar entregas sin sacrificar calidad.",
             "Integración de APIs REST en estrecha colaboración con equipos de backend e IA, contribuyendo también en endpoints documentados con Swagger/OpenAPI.",
         ]),
         ("Localiza&Co", "Ingeniera Front-End · Unidad de Negocio Financiera", "Belo Horizonte, Brasil", "Ene 2024 – Feb 2025", [
@@ -241,12 +252,14 @@ CONTENT["es"] = {
             "Contribución a roadmaps de modernización de aplicaciones legadas, definiendo prioridades técnicas.",
             "Documentación técnica y guías de proyecto para onboarding; apoyo a otros equipos de React en la resolución de problemas complejos.",
             "Monitoreo con Datadog (dashboards y alertas), pruebas con Jest y deploys/pipelines de CI/CD en Azure.",
+            "Uso diario de <b>GitHub Copilot</b> para acelerar componentes, pruebas unitarias y refactorizaciones de legado, ganando velocidad de entrega con calidad.",
         ]),
         ("QESH", "Ingeniera Front-End", "Belo Horizonte, Brasil", "Mar 2023 – Feb 2024", [
             "Desarrollo de una plataforma bancaria digital personalizable (white-label) utilizada por múltiples clientes financieros.",
             "Flujos de onboarding y operativos para clientes personas físicas (B2C) y empresas (B2B).",
             "Participación en la creación de un <b>framework interno de componentes</b> para estandarizar la interfaz y acelerar la escalabilidad del producto.",
             "Interfaces responsivas y componentes reutilizables con React, TypeScript y Tailwind; pruebas end-to-end con Cypress.",
+            "Adopté <b>GitHub Copilot</b> temprano en el flujo de desarrollo para acelerar la creación de componentes y pruebas.",
         ]),
         ("dti digital", "Desarrolladora Front-End", "Belo Horizonte, Brasil", "Nov 2021 – Nov 2022", [
             "Desarrollo de la plataforma de servicios financieros de Banco FIDIS, la institución bancaria de Stellantis.",
@@ -261,9 +274,9 @@ CONTENT["es"] = {
 }
 
 
-def to_pdf(src: pathlib.Path, name: str) -> pathlib.Path:
-    ASSETS.mkdir(exist_ok=True)
-    pdf = ASSETS / f"{name}.pdf"
+def to_pdf(src: pathlib.Path, name: str, out_dir: pathlib.Path = ASSETS) -> pathlib.Path:
+    out_dir.mkdir(parents=True, exist_ok=True)
+    pdf = out_dir / f"{name}.pdf"
     subprocess.run([CHROME, "--headless=new", "--disable-gpu", "--no-pdf-header-footer",
                     "--virtual-time-budget=8000", f"--print-to-pdf={pdf}", src.as_uri()],
                    check=True, capture_output=True)
@@ -271,6 +284,6 @@ def to_pdf(src: pathlib.Path, name: str) -> pathlib.Path:
 
 
 if __name__ == "__main__":
-    for lang in CONTENT:
-        src = build(lang)
-        print(to_pdf(src, CONTENT[lang]["file"]))
+    for lang, c in CONTENT.items():
+        c["lang"] = lang
+        print(to_pdf(build(c), c["file"]))
