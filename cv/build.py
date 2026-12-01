@@ -178,7 +178,7 @@ def build(lang: str) -> pathlib.Path:
         items = "".join(f"<li>{b}</li>" for b in bullets)
         jobs += (f"<div class='job'><div class='job-head'><div><b>{html.escape(company)}</b> · <span class='role'>{html.escape(role)}</span>"
                  f" <span class='loc'>· {html.escape(loc)}</span></div><span class='when'>{when}</span></div><ul>{items}</ul></div>")
-    doc = f"""<!DOCTYPE html><html lang="{'pt-BR' if lang == 'pt' else 'en'}"><head><meta charset="utf-8">
+    doc = f"""<!DOCTYPE html><html lang="{ {'pt': 'pt-BR'}.get(lang, lang) }"><head><meta charset="utf-8">
 <title>Ana Judith Alves Pereira — {c['title']}</title>
 <link href="https://fonts.googleapis.com/css2?family=Lato:ital,wght@0,400;0,700;0,900;1,400&display=swap" rel="stylesheet">
 <style>{CSS}</style></head><body>
@@ -193,6 +193,72 @@ def build(lang: str) -> pathlib.Path:
     out = ROOT / f"{c['file']}.html"
     out.write_text(doc, encoding="utf-8")
     return out
+
+
+CONTENT["es"] = {
+    "file": "Ana_Judith_CV_Frontend_ES",
+    "title": "Ingeniera Front-End",
+    "contact": CONTACT.replace("Belo Horizonte, MG", "Belo Horizonte, Brasil"),
+    "h": {"summary": "Resumen", "edu": "Formación", "skills": "Habilidades técnicas", "exp": "Experiencia"},
+    "summary": (
+        "Ingeniera Front-End con más de 5 años de experiencia en <b>React, TypeScript y Next.js</b>, actuando como principal "
+        "referente técnica de front-end en plataformas críticas de bancos digitales y fintechs. Experiencia en definición de "
+        "arquitectura front-end, design systems y bibliotecas de componentes reutilizables, migración y modernización de "
+        "aplicaciones legadas, rendimiento y calidad (pruebas unitarias y end-to-end, code review y observabilidad). "
+        "Colaboración cercana con equipos de backend, inteligencia artificial y producto, con sólida visión de integración de "
+        "APIs. Uso herramientas de IA (Claude, Codex) a diario como apoyo a la productividad y a la calidad del código."
+    ),
+    "edu": [
+        ("Posgrado en Arquitectura de Software Distribuido", "PUC Minas", "por finalizar"),
+        ("Licenciatura en Sistemas de Información", "PUC Minas", "2023"),
+    ],
+    "skills": [
+        ("Front-end", "React 19 (Hooks, Context API, Suspense), Next.js, TypeScript, JavaScript (ES6+), HTML5, CSS3, Redux, Angular"),
+        ("Estilos y Design Systems", "Tailwind CSS, Styled-Components, Atomic Design, bibliotecas internas de componentes reutilizables"),
+        ("Arquitectura y Build", "Arquitectura front-end, Webpack, modernización de legado, separación de monorepo en repositorios independientes"),
+        ("Pruebas y Calidad", "Jest (unitarias), Cypress (end-to-end), code review"),
+        ("Observabilidad", "Dynatrace, Datadog, Argo"),
+        ("APIs e Integración", "REST, GraphQL, Swagger/OpenAPI, Postman, RabbitMQ · nociones de backend en Java y .NET Core"),
+        ("Cloud y DevOps", "Azure (deploys y pipelines de CI/CD)"),
+        ("IA en el desarrollo", "Claude, Codex (productividad, code review y calidad del código)"),
+    ],
+    "exp": [
+        ("PicPay Bank", "Ingeniera Front-End · Crédito", "São Paulo, Brasil", "Feb 2025 – Ago 2026", [
+            "Única ingeniera front-end web en el área de Crédito de un banco digital con millones de clientes, responsable del desarrollo y la evolución de plataformas internas.",
+            "Lideré el front-end de un producto de análisis de crédito integrado con IA, construido con <b>Next.js</b>, mejorando el flujo de trabajo de los analistas y aumentando la capacidad operativa de evaluaciones.",
+            "Responsable de la plataforma <b>Credit Desk</b>, utilizada por la alta dirección para gestionar límites de crédito y consultar datos financieros consolidados (deudas, activos, exposición e historial).",
+            "Lideré la migración de las aplicaciones a <b>React 19</b> justo después de su estabilización, desde el relevamiento de breaking changes hasta la adopción de Suspense por sección para carga progresiva en pantallas con múltiples fuentes de datos.",
+            "Migré la aplicación de un monorepo a un repositorio propio, haciendo más previsibles el mantenimiento y los deploys y mejorando el rendimiento y la estabilidad.",
+            "Desarrollo de aplicaciones escalables con React y TypeScript en un entorno bancario regulado, con datos financieros sensibles, priorizando rendimiento, usabilidad y mantenibilidad.",
+            "Observabilidad y monitoreo de rendimiento con Dynatrace y Argo; pruebas unitarias con Jest y end-to-end con Cypress.",
+            "Integración de APIs REST en estrecha colaboración con equipos de backend e IA, contribuyendo también en endpoints documentados con Swagger/OpenAPI.",
+        ]),
+        ("Localiza&Co", "Ingeniera Front-End · Unidad de Negocio Financiera", "Belo Horizonte, Brasil", "Ene 2024 – Feb 2025", [
+            "Única ingeniera front-end de la unidad y principal referente técnica de front-end, liderando múltiples iniciativas estratégicas.",
+            "Definición de la arquitectura front-end y estructuración de proyectos desde cero con <b>React, TypeScript y Webpack</b>.",
+            "Construcción de una aplicación integrada a un motor de análisis que evalúa toda la base de activos de la empresa, generando métricas clave para decisiones estratégicas.",
+            "Patrones modernos con React Hooks y Context API, con foco en rendimiento, mantenibilidad y experiencia del desarrollador.",
+            "Contribución a roadmaps de modernización de aplicaciones legadas, definiendo prioridades técnicas.",
+            "Documentación técnica y guías de proyecto para onboarding; apoyo a otros equipos de React en la resolución de problemas complejos.",
+            "Monitoreo con Datadog (dashboards y alertas), pruebas con Jest y deploys/pipelines de CI/CD en Azure.",
+        ]),
+        ("QESH", "Ingeniera Front-End", "Belo Horizonte, Brasil", "Mar 2023 – Feb 2024", [
+            "Desarrollo de una plataforma bancaria digital personalizable (white-label) utilizada por múltiples clientes financieros.",
+            "Flujos de onboarding y operativos para clientes personas físicas (B2C) y empresas (B2B).",
+            "Participación en la creación de un <b>framework interno de componentes</b> para estandarizar la interfaz y acelerar la escalabilidad del producto.",
+            "Interfaces responsivas y componentes reutilizables con React, TypeScript y Tailwind; pruebas end-to-end con Cypress.",
+        ]),
+        ("dti digital", "Desarrolladora Front-End", "Belo Horizonte, Brasil", "Nov 2021 – Nov 2022", [
+            "Desarrollo de la plataforma de servicios financieros de Banco FIDIS, la institución bancaria de Stellantis.",
+            "Aplicaciones escalables con React, arquitectura <b>Atomic Design</b> y Styled-Components, con foco en componentes reutilizables.",
+            "Integración con APIs REST, uso de Swagger y Postman, code reviews y automatización de pruebas con Cypress.",
+        ]),
+        ("Zup Innovation", "Practicante Front-End", "Minas Gerais, Brasil", "Mar 2021 – Dic 2021", [
+            "Prácticas de front-end en StackSpot, plataforma enterprise de Zup creada junto con Itaú Unibanco para estandarizar y reutilizar arquitectura y componentes.",
+            "Desarrollo de herramientas internas con React, arquitectura basada en componentes y primeras pruebas unitarias con Jest.",
+        ]),
+    ],
+}
 
 
 def to_pdf(src: pathlib.Path, name: str) -> pathlib.Path:

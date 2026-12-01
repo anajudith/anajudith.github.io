@@ -326,7 +326,7 @@ footer { padding: 30px max(var(--pad), calc((100vw - 1320px) / 2 + var(--pad))) 
   </div>
   <div class="nav-right">
     <div class="lang mono" role="group" aria-label="Idioma / Language">
-      <button data-lang="pt" data-hover>PT</button><button data-lang="en" data-hover>EN</button>
+      <button data-lang="pt" data-hover>PT</button><button data-lang="en" data-hover>EN</button><button data-lang="es" data-hover>ES</button>
     </div>
   </div>
 </nav>
@@ -467,7 +467,7 @@ footer { padding: 30px max(var(--pad), calc((100vw - 1320px) / 2 + var(--pad))) 
    ===================================================================== */
 const START = new Date(2021, 2, 1);
 const YEARS = Math.floor((Date.now() - START) / (365.25 * 864e5));
-const MONTHS = { pt: ["jan","fev","mar","abr","mai","jun","jul","ago","set","out","nov","dez"], en: ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"] };
+const MONTHS = { pt: ["jan","fev","mar","abr","mai","jun","jul","ago","set","out","nov","dez"], en: ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"], es: ["ene","feb","mar","abr","may","jun","jul","ago","sep","oct","nov","dic"] };
 
 const T = {
   pt: {
@@ -556,6 +556,50 @@ const T = {
       [15, 16.5, "Product and backend", "Refinements, planning and conversations about API contracts and business rules, before I start coding.", ["Refinement", "Planning"], ["Swagger", "Postman"]],
       [16.5, 18, "Production and docs", "I check health dashboards, investigate alerts and update documentation. At the end of the sprint, demo and retro.", ["Review / Demo", "Retrospective"], ["Dynatrace", "Datadog"]],
       [19, 21, "Study", "Classes for my postgraduate program in Distributed Software Architecture and trying new stacks in side projects.", [], ["PUC Minas", "side projects"]]
+    ]
+  },
+  es: {
+    "nav.journey": "Trayectoria", "nav.work": "Trabajo", "nav.how": "Cómo trabajo", "nav.lab": "Lab", "nav.contact": "Contacto",
+    "hero.title": "Ingeniera front-end que transforma sistemas <em>complejos</em> en interfaces <em>claras.</em>",
+    "hero.role": "Ingeniera Front-End", "meta.now.k": "Ahora", "meta.now.v": "Disponible para nuevas oportunidades",
+    "meta.base.k": "Ubicación", "meta.base.v": "Belo Horizonte, Brasil",
+    "meta.focus.k": "Enfoque",
+    "meta.exp.k": "Experiencia", "meta.exp.v": `${YEARS}+ años en bancos y fintechs`,
+    "journey.eyebrow": "Trayectoria", "journey.title": "Cinco empresas, <em>un</em> hilo conductor: el mercado <em>financiero.</em>",
+    "journey.hint1": "↓ desplázate para viajar", "journey.hint2": "✦ arrastra el globo",
+    "work.eyebrow": "Trabajo seleccionado", "work.title": "Lo que he <em>construido</em>",
+    "work.lead": "Casi todo lo que hice vive en repositorios privados de bancos y fintechs. Por eso, en lugar del código, cuento el contexto: el problema, lo que hice y el resultado.",
+    "work.nda": "proyectos confidenciales", "work.open": "abrir caso", "work.challenge": "El desafío", "work.solution": "Lo que hice",
+    "how.eyebrow": "Cómo trabajo", "how.title": "Autonomía <em>sin</em> aislamiento.",
+    "how.lead": "En la mayoría de los equipos fui la única persona de front-end. Eso me enseñó a organizar mi trabajo, iniciar conversaciones temprano y dejar todo documentado para quien venga después.",
+    "how.dayTitle": "Un día típico", "how.dayHint": "arrastra la aguja ↻", "how.rituals": "Rituales en los que participo",
+    "edu.eyebrow": "Formación", "edu.title": "Teoría que se <em>vuelve</em> práctica",
+    "edu.postLvl": "Posgrado · PUC Minas", "edu.postName": "Arquitectura de Software Distribuido", "edu.postSt": "por finalizar",
+    "edu.bscLvl": "Licenciatura · PUC Minas", "edu.bscName": "Sistemas de Información", "edu.bscSt": "concluida · 2023",
+    "lab.eyebrow": "Lab · GitHub", "lab.title": "Proyectos <em>personales</em>",
+    "lab.lead": "Donde experimento ideas, stacks nuevos y proyectos paralelos. Se actualiza automáticamente desde mi GitHub.",
+    "lab.nodesc": "Sin descripción",
+    "contact.title": "¿Hablamos?",
+    "cta.cv": "Descargar CV", "copied": "correo copiado ✓", "cat": ["¡miau! 🐾", "psst… está disponible 😉", "¡sigue bajando, hay un globo! 🌎", "purrr 💜"],
+    "footer": "Diseño y código por Ana Judith · HTML, CSS, JS y d3-geo, sin frameworks",
+    "present": "hoy",
+    intro: { yr: "2021 → 2026", h: "De practicante a referente técnica", p: "Cinco años creando productos para bancos digitales y fintechs. Desplázate para seguir la ruta." },
+    outro: { yr: "próximo", h: "El próximo capítulo", p: "Estoy disponible para nuevos desafíos en front-end. ¿Escribimos juntos el siguiente?", cta: "Hablemos →" },
+    principles: [
+      ["Entiendo el problema antes del código", "En los refinamientos llevo preguntas a producto y backend antes de estimar. Una tarea bien entendida ahorra días de retrabajo."],
+      ["Arquitectura y estándares desde el inicio", "Defino estructura, convenciones y componentes reutilizables desde el principio y documento las decisiones, para que el próximo dev no dependa de mí."],
+      ["La calidad es parte de la entrega", "Pruebas unitarias, E2E y code review forman parte del “listo”. Después del deploy, sigo la aplicación en producción con Dynatrace, Datadog y Argo."],
+      ["Puente entre equipos", "Trabajo de cerca con backend, IA, producto y negocio. Acuerdo los contratos de API temprano y traduzco lo técnico para quien decide."],
+      ["IA como copiloto", "Uso Claude y Codex a diario para revisar código, explorar soluciones y escribir pruebas, siempre con mi mirada crítica al final."]
+    ],
+    rituals: ["Daily", "Planning", "Refinamiento", "Code review", "Review / Demo", "Retrospectiva"],
+    day: [
+      [9, 9.5, "Daily y prioridades", "Me alineo con el equipo sobre lo que entra en el día, desbloqueo lo que esté trabado y ordeno mis tareas por impacto.", ["Daily"], ["tablero del equipo"]],
+      [9.5, 12, "Foco profundo", "El bloque más protegido del día: features, arquitectura y las partes más complejas, sin reuniones.", [], ["React", "TypeScript", "Next.js"]],
+      [13.5, 15, "Code review y pairing", "Reviso PRs con cuidado, dejo comentarios que enseñan y hago pairing cuando alguien está trabado.", ["Code review"], ["Git", "buenas prácticas"]],
+      [15, 16.5, "Producto y backend", "Refinamientos, planning y conversaciones sobre contratos de API y reglas de negocio, antes de empezar a programar.", ["Refinamiento", "Planning"], ["Swagger", "Postman"]],
+      [16.5, 18, "Producción y documentación", "Reviso los dashboards de salud, investigo alertas y actualizo la documentación. Al final del sprint, demo y retro.", ["Review / Demo", "Retrospectiva"], ["Dynatrace", "Datadog"]],
+      [19, 21, "Estudio", "Clases del posgrado en Arquitectura de Software Distribuido y pruebas de stacks nuevos en proyectos personales.", [], ["PUC Minas", "side projects"]]
     ]
   }
 };
@@ -675,6 +719,54 @@ const CASES = [
     stack: ["React", "Tailwind", "Atomic Design"] }
 ];
 
+// Spanish copy for companies and cases (merged into each item below)
+const ES_COMPANIES = {
+  zup: { role: "Practicante Front-End", tag: "StackSpot", bullets: [
+    "Prácticas en StackSpot, plataforma enterprise de Zup creada junto con Itaú Unibanco para estandarizar arquitectura y componentes.",
+    "Herramientas internas en React y arquitectura basada en componentes.",
+    "Primeras pruebas unitarias con Jest."] },
+  dti: { role: "Desarrolladora Front-End", tag: "cliente: Banco FIDIS", bullets: [
+    "Plataforma de servicios financieros de Banco FIDIS, el banco de Stellantis.",
+    "Aplicaciones escalables con React, Atomic Design y Styled-Components.",
+    "Componentes reutilizables, code reviews y automatización de pruebas con Cypress."] },
+  qesh: { role: "Ingeniera Front-End", tag: "fintech", bullets: [
+    "Plataforma bancaria digital white-label utilizada por varios clientes financieros.",
+    "Flujos de onboarding y operativos para B2C y B2B.",
+    "Participé en la creación de un framework interno de componentes con React, TypeScript y Tailwind."] },
+  localiza: { role: "Ingeniera Front-End · Unidad Financiera", tag: "referente técnica", bullets: [
+    "Única ingeniera front-end de la unidad y principal referente técnica de front-end.",
+    "Definí la arquitectura y estructuré proyectos desde cero con React, TypeScript y Webpack.",
+    "Aplicación integrada a un motor que evalúa toda la base de activos de la empresa.",
+    "Estándares, documentación de onboarding y apoyo técnico a otros equipos de React."] },
+  picpay: { role: "Ingeniera Front-End · Crédito", tag: "banco digital", bullets: [
+    "Única ingeniera front-end web en Crédito de un banco con millones de clientes.",
+    "Lideré el front-end de un producto de análisis de crédito con IA, en Next.js.",
+    "Responsable de Credit Desk, usada por la alta dirección para gestionar límites de crédito.",
+    "Lideré la migración a React 19 con Suspense por sección y saqué la aplicación del monorepo."] }
+};
+const ES_CASES = [
+  { title: "Análisis de crédito con IA", metric: "↑ capacidad operativa", sum: "Front-end de un producto que lleva IA al flujo de los analistas de crédito.",
+    ch: "Los analistas debían cruzar muchas fuentes de datos en cada evaluación, en un proceso lento y manual.",
+    so: "Lideré el front-end en Next.js junto con los equipos de backend e IA, reuniendo datos y sugerencias del modelo en un único flujo." },
+  { title: "Credit Desk", metric: "usada por la alta dirección", sum: "Plataforma para gestionar límites de crédito con datos financieros consolidados.",
+    ch: "Consolidar deudas, activos, exposición e historial en una vista confiable, con datos sensibles y en un entorno regulado.",
+    so: "Fui responsable de la plataforma en React y TypeScript, priorizando rendimiento y usabilidad, con observabilidad mediante Dynatrace y Argo." },
+  { title: "Migración a React 19", metric: "carga progresiva", sum: "Migración de las aplicaciones justo después de que la versión se estabilizara.",
+    ch: "Las pantallas con varias fuentes de datos se bloqueaban hasta cargar todo, y el código vivía en un monorepo difícil de mantener.",
+    so: "Relevé los breaking changes, migré a React 19 con Suspense por sección y separé la aplicación en un repositorio propio." },
+  { title: "Motor de análisis de activos", metric: "decisiones estratégicas", sum: "Aplicación que evalúa toda la base de activos de la empresa.",
+    ch: "Convertir el resultado de un motor de análisis sobre toda la base de activos en métricas claras para el liderazgo.",
+    so: "Definí la arquitectura desde cero (React, TypeScript, Webpack), con monitoreo en Datadog y deploys en Azure." },
+  { title: "Referente técnica de front-end", metric: "estándares para varios equipos", sum: "Única ingeniera front-end de la unidad, apoyando a otros equipos.",
+    ch: "Equipos distintos usando React sin estándares comunes, con problemas recurrentes y un onboarding lento.",
+    so: "Definí estándares y guías, escribí la documentación de onboarding y ayudé a otros equipos a resolver problemas complejos de React." },
+  { title: "Bancos white-label y design systems", metric: "B2C + B2B", sum: "Plataformas bancarias y frameworks de componentes reutilizables.",
+    ch: "Atender a varios clientes financieros con la misma base, sin perder consistencia visual ni velocidad.",
+    so: "Participé en la creación de un framework de componentes en QESH y apliqué Atomic Design en la plataforma de Banco FIDIS en dti." }
+];
+COMPANIES.forEach(c => { c.es = ES_COMPANIES[c.id]; });
+CASES.forEach((c, i) => { c.es = ES_CASES[i]; });
+
 const FALLBACK_REPOS = [
   { name: "bistro", description: "Plataforma digital interativa para Bistro premium — tablet por mesa, pedidos, realtime e painel admin", language: "TypeScript", updated_at: "2026-06-16", html_url: "https://github.com/anajudith/bistro" },
   { name: "FlashCardsApp", description: "Projeto criado para fins educativos", language: "TypeScript", updated_at: "2025-12-25", html_url: "https://github.com/anajudith/FlashCardsApp" },
@@ -689,7 +781,9 @@ const $ = s => document.querySelector(s);
 const $$ = s => [...document.querySelectorAll(s)];
 const REDUCED = matchMedia("(prefers-reduced-motion: reduce)").matches;
 const FINE = matchMedia("(hover: hover) and (pointer: fine)").matches;
-let lang = localStorage.getItem("lang") || ((navigator.language || "pt").toLowerCase().startsWith("pt") ? "pt" : "en");
+const LANGS = ["pt", "en", "es"];
+let lang = localStorage.getItem("lang");
+if (!LANGS.includes(lang)) { const nl = (navigator.language || "pt").slice(0, 2).toLowerCase(); lang = LANGS.includes(nl) ? nl : "en"; }
 const t = k => T[lang][k];
 const fmt = d => d ? `${MONTHS[lang][d[1] - 1]} ${d[0]}` : t("present");
 
@@ -711,13 +805,14 @@ function splitWords(el) {
    I18N
    ===================================================================== */
 function applyLang() {
-  document.documentElement.lang = lang === "pt" ? "pt-BR" : "en";
+  document.documentElement.lang = { pt: "pt-BR", en: "en", es: "es" }[lang];
+  document.title = `Ana Judith — ${t("hero.role")}`;
   $$("[data-i18n]").forEach(el => {
     el.innerHTML = t(el.dataset.i18n);
     if (el.classList.contains("split")) splitWords(el);
   });
   $$(".lang button").forEach(b => b.classList.toggle("on", b.dataset.lang === lang));
-  $$("[data-cv]").forEach(a => a.href = lang === "pt" ? "assets/Ana_Judith_Curriculo_Frontend_PT.pdf" : "assets/Ana_Judith_Resume_Frontend_EN.pdf");
+  $$("[data-cv]").forEach(a => a.href = { pt: "assets/Ana_Judith_Curriculo_Frontend_PT.pdf", en: "assets/Ana_Judith_Resume_Frontend_EN.pdf", es: "assets/Ana_Judith_CV_Frontend_ES.pdf" }[lang]);
   renderChapters(); renderBento(); renderPrinciples(); renderDial(); renderRepos();
   observeReveals();
   bindHover();
@@ -808,7 +903,7 @@ function setChapter(i) {
   const key = $$(".chapter")[i]?.dataset.city;
   if (globe.ready) globe.focus(key, i);
   const city = CITIES[key];
-  $("#hudCity").innerHTML = city ? `<b>${city.name}</b>` : (key === "outro" ? "<b>→ ?</b>" : `<b>${lang === "pt" ? "Brasil" : "Brazil"}</b>`);
+  $("#hudCity").innerHTML = city ? `<b>${city.name}</b>` : (key === "outro" ? "<b>→ ?</b>" : `<b>${lang === "en" ? "Brazil" : "Brasil"}</b>`);
 }
 
 const globe = (() => {

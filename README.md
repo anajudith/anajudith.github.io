@@ -6,7 +6,7 @@ Portfólio pessoal de **Ana Judith**, Engenheira Front-End.
 
 - HTML, CSS e JavaScript puro (sem frameworks)
 - Globo interativo com [d3-geo](https://github.com/d3/d3-geo) e dados do [world-atlas](https://github.com/topojson/world-atlas)
-- Bilíngue (PT / EN)
+- Disponível em português, inglês e espanhol
 
 ## Currículo
 
