@@ -2,3 +2,4 @@
 __pycache__/
 vagas/
 cv/vagas.py
+cv/carta.py
